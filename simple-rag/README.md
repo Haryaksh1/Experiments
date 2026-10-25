@@ -4,6 +4,12 @@ A side-by-side implementation of five Retrieval-Augmented Generation (RAG) archi
 
 The goal is to compare retrieval strategies, not just answer questions. All five implementations share the same chunking, embedding model, and LLM so that differences in output come from the retrieval method itself.
 
+The full write up is on Medium in two parts. Part 1 covers how each variant works and when to use which. Part 2 measures how many tokens each one uses.
+
+📖 [Part 1: Five Ways to Retrieve: Comparing RAG Architectures on Legal Statutes](https://medium.com/@haryakshbhardwaj/comparing-different-types-of-rag-5ac6f6a1782f)
+
+📖 [Part 2: Comparing Different Types of RAG, Token Counts](https://medium.com/@haryakshbhardwaj/five-ways-to-retrieve-comparing-rag-architectures-on-legal-statutes-part-2-token-counts-0bb4cf4bdc40)
+
 ## RAG variants implemented
 
 | Variant | Retrieval method |
@@ -104,11 +110,12 @@ Each `samples/` screenshot shows the same query, *"What is the punishment for or
 
 ## When to use which
 
-Each variant trades off differently on speed, setup cost, and retrieval quality depending on the query type. A detailed write-up with theory and examples is here: https://medium.com/@haryakshbhardwaj/comparing-different-types-of-rag-5ac6f6a1782f
+Each variant trades off differently on speed, setup cost, and retrieval quality depending on the query type. The theory and examples are in [Part 1](https://medium.com/@haryakshbhardwaj/comparing-different-types-of-rag-5ac6f6a1782f).
 
 ## Further reading
 
-A detailed write-up covering how each RAG variant works, their tradeoffs, and when to use which: https://medium.com/@haryakshbhardwaj/comparing-different-types-of-rag-5ac6f6a1782f
+- [Part 1: Five Ways to Retrieve: Comparing RAG Architectures on Legal Statutes](https://medium.com/@haryakshbhardwaj/comparing-different-types-of-rag-5ac6f6a1782f)
+- [Part 2: Comparing Different Types of RAG, Token Counts](https://medium.com/@haryakshbhardwaj/five-ways-to-retrieve-comparing-rag-architectures-on-legal-statutes-part-2-token-counts-0bb4cf4bdc40)
 
 ## Coming in the next update
 

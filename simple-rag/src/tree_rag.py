@@ -55,10 +55,11 @@ while True:
     query_upper = query.upper()
 
     # Explicit routing if user mentions document name
-    if "BNS" in query_upper:
-        selected = "BNS"
-    elif "BNSS" in query_upper:
+    # BNSS is checked first because "BNSS" also contains "BNS"
+    if "BNSS" in query_upper:
         selected = "BNSS"
+    elif "BNS" in query_upper:
+        selected = "BNS"
     elif "BSA" in query_upper:
         selected = "BSA"
     else:

@@ -1,0 +1,418 @@
+Keyword RAG ready!
+
+Ask: 
+Answer:
+
+Under Section 3 of the first schedule, which corresponds to NIA Act sec. 398 in cases where abetment relates directly and immediately to an offence (and not a conspi0racy), if A commits theft by taking property dishonestly as described under illustration (k) or similar circumstances, he would be liable for punishment prescribed for theft.
+
+
+In situations where abetment of theft occurs in addition to committing actual theft without a direct and immediate link between them, Section 52 provides that an abettor is guilty of each offence committed as part of or consequential from their instigation unless express provision for punishment differs.
+
+However, since no specific details were provided about what constitutes "similar circumstances" in the context given by NIA Act sec. 398 and because there are multiple sections listed (from 12 to 6), it is essential first to identify which section directly relates to an act of theft being committed concurrently with abetment, as this scenario was not clearly outlined among illustrations provided in Explanation 4 or Example A.
+
+If we assume that Section 398 pertains to cases where a crime is both instigated and executed by more than one person (conspiracy), then the punishment would likely match for conspiring to commit murder, as shown in illustrations related to Explanation 5 of Abetment Under Instructions sec.398 – but this doesn't directly answer your question without further context about how Section 3 is linked with NIA Act secs. 398 and the exact nature of their punishments for specific crimes like burglary or dacoity as prescribed in Schedule I (BNS).
+
+Therefore, to accurately respond based on your question's scenario involving an abettor A setting up a situation where B might steal property from Z due to misconception about the ownership of said property—a clear case falling under illustration examples for Theft in Schedule I (BNS), we would refer directly there without reference to NIA Act secs. 398, which typically address conspiracy or abetment leading up to a crime like murder but not specific crimes such as theft unless they are tied back into that context of accomplice liability where one party instigates and another commits based on their conviction (or misconception).
+
+Tokens: 1455 in, 530 out, 1985 total
+
+Ask: 
+Answer:
+
+According to section 49 as provided in the context, if a person (A) who abets any offence results in death due to an act committed by another individual in consequence of that abetment, and no express provision is made by this Sanhita for such punishment, A shall be punished with imprisonment for life. This sentence does not mean the remainder of their natural life; it simply specifies 'imprisonment for life'. It also states that if death results from an offence committed in consequence to abetting murder (without a specified punishment), then they are liable to either death or life imprisonment, but only when the person committing the act is under sentence of imprisonment for life at that time.
+
+
+Tokens: 1407 in, 157 out, 1564 total
+
+Ask: 
+Answer:
+
+When a group of five or more persons acting in concert commit murder on the grounds of race, caste or community (as described under Section 103), each member shall be guilty and liable to punishment with death or imprisonment for life. Additionally, they may also face fines as per this section's mandate.
+
+Tokens: 1240 in, 70 out, 1310 total
+
+Ask: 
+Answer:
+
+According to Section 80 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNS), in cases where a woman dies within seven years of her marriage due to injuries or other causes connected with cruelty and harassment for dowry demands by her husband or his relative, which subsequently lead the Court to presume that she had committed suicide abetted by him/her. This act is termed as "dowry death," and such individuals are punishable under BNS provisions with imprisonment of either rigorous or simple nature for a duration extending up to seven years, along with liability to paying fine if the dowry demand had not been met prior to her demise. Additionally, Section 118 presumes that any person who is likely causing such death under similar circumstances has indeed caused it.
+
+Tokens: 1376 in, 186 out, 1562 total
+
+Ask: 
+Answer:
+
+- Punishment by fine and/incarceration up to three years. (However, note that this context provides limited information about specific punishments as it often lacks detailed sentencing guidelines in legal documents.)
+
+Tokens: 1383 in, 48 out, 1431 total
+
+Ask: 
+Answer:
+
+Robbery in general carries a punishment of either Rigorous Imprisonment for up to ten years or a fine. However, if this crime occurs specifically on a highway between sunset and sunrise (at night), the imprisonment term may be extended up to fourteen years as per Section 51(4) in BNS Code.
+
+
+Tokens: 1399 in, 77 out, 1476 total
+
+Ask: 
+Answer:
+
+According to Section 250 of the provided legal context, a person who conceals or harbors another individual intending to facilitate their commission of robbery (dacoity) or screening them from legal punishment is liable for imprisonment which may extend up to seven years and also subjected to fine. The exception mentioned in Section 254 indicates that this provision does not apply if the harbor or concealment by a spouse of the offender takes place, but there's no information provided on what their punishment would be under such circumstances within these documents.
+
+Tokens: 1329 in, 126 out, 1455 total
+
+Ask: 
+Answer:
+
+Under Section 79 of The GA(Minor) & Welfare (Amendment) Ordinance, 2018 in Pakistan (BNS), a person who commits stalking is punished as follows: On the first conviction, they face imprisonment for either description which may extend up to three years and also be liable to fine. Upon a second or subsequent conviction, their sentence can increase to five years of imprisonment with an increased potential fine, though the exact maximum penalty on this recidivism is not detailed in the provided text above one year but could potentially exceed it (as seen in Section 80 for dowry death which indicates a life term), and they remain liable to fine.
+
+If we refer back specifically to stalking as mentioned in Sections:
+- First conviction under Section 79(2) of BNS, the punishment is imprisonment up to three years with possible additional fines (though precise maximum fines for first offense are not provided).
+- Second or subsequent convictions have increased penalties as per implied guidelines in other criminal sections within BNS like Section 80(2) which prescribes a life term imprisonment and fine, suggesting harsher punishment increments with recidivism. However, for stalking the exact increase is not directly stated beyond this pattern of increased severity on repeat offenses as seen in dowry death cases within BNS.
+
+Tokens: 1293 in, 314 out, 1607 total
+
+Ask: 
+Answer:
+
+Imprisonment for either description (which could be interpreted as imprisonment till completion or release) not less than five years but which may extend up to seven years, and also liable to fine. The provided legal context does not specify the exact amount of the fine, except that it should justly cover medical expenses related to treatment from acid injury.
+
+Tokens: 1382 in, 73 out, 1455 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1363 in, 8 out, 1371 total
+
+Ask: 
+Answer:
+
+Snatching as defined under Section 304 of The Indian Penal Code (BNS) involves abruptly or forcefully seizing, holding back, grabbing, or taking away movable property from a person or their possession with the intent to commit theft. This act is punishable by law:
+
+- Imprisonment for either description (qualified imprisonment), which may extend up to three years depending on specific circumstances and severity of snatching incident(s).
+- A fine that accompanies the term of imprisonment, although exact amounts are not specified in this context.
+
+Tokens: 1295 in, 130 out, 1425 total
+
+Ask: 
+Answer:
+
+Imprisonment for not less than ten years and fine which shall not be less than one lakh rupees.
+
+Tokens: 1325 in, 26 out, 1351 total
+
+Ask: 
+Answer:
+
+Imprisonment of either description which may extend up to ten years, and also liable to fine. (Section 107)
+
+Tokens: 1398 in, 30 out, 1428 total
+
+Ask: 
+Answer:
+
+Punishment with imprisonment of either description for a term which may extend to five years, and also liable to fine. (Section 106)
+
+Tokens: 1237 in, 34 out, 1271 total
+
+Ask: 
+Answer:
+
+Imprisonment for a term which shall not be less than one year but may extend to seven years. Liable to fine. (112(2))
+
+
+
+Tokens: 1277 in, 37 out, 1314 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1381 in, 8 out, 1389 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents. However, based on similar legal contexts typically present within criminal law regarding children's actions and culpability, it is commonly understood that there may be provisions for considering the maturity of a child under seven years old when assessing offences committed by them (see sections 20-23).
+
+Tokens: 1296 in, 72 out, 1368 total
+
+Ask: 
+Answer:
+
+Under Section 40, any private person can arrest or cause another to be arrested if in their presence commits a non-bailable and cognizable offence, provided that they do so without unnecessary delay but within six hours from such an arrest. Afterward, the individual must make over this person to a police officer or take them directly into custody at the nearest police station.
+
+Tokens: 1223 in, 78 out, 1301 total
+
+Ask: 
+Answer:
+
+If a suspect’s real identity cannot be established within 24 hours of arrest under section 59 (Duties related to reports on arrests without warrants), they shall forthwith be forwarded to the nearest Magistrate for further proceedings. This applies regardless if there's reason to believe that such person falls under Section 38 provisions, which state rights during interrogations and identification procedures of an arrested individual.
+
+Tokens: 1290 in, 93 out, 1383 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1311 in, 8 out, 1319 total
+
+Ask: 
+Answer:
+
+The person giving such information via electronic means shall sign it and if not done within three days of its receipt by an officer in charge or under their direction at a police station. It should then be taken on record, whether produced directly or indirectly through appropriate equipment or other methods as referred to earlier clauses (a) to (e).
+
+Tokens: 1179 in, 70 out, 1249 total
+
+Ask: 
+Answer:
+
+A police officer in charge of a police station may conduct a preliminary inquiry to ascertain whether there exists a prima facie case for proceeding with an investigation into the commission of any cognizable offence within fourteen days. This can be done without prior permission from higher authorities if no such information has been received or, alternatively:
+(i) With the permission of an officer not below the rank of Deputy Superintendent of Police, considering the nature and gravity of the alleged crime for cognizable offences which are punishable between three to seven years. ✅ Answer is 'fourteen days with prior permission from a Senior Officer' (as per sub-section (3) of section 175).
+
+
+Tokens: 1299 in, 153 out, 1452 total
+
+Ask: 
+Answer:
+
+The information provided does not specify any particular range of punishment for which a police officer in charge of a police station may initiate a preliminary enquiry upon receiving information relating to the commission of certain cognizable offences. Therefore, I must say: Information not found in provided documents.
+
+Tokens: 1349 in, 61 out, 1410 total
+
+Ask: 
+Answer:
+
+According to Chapter VII of Part IV in Section 176 and Sub-section (5) within that chapter under The Burden of Proof Act, a forensic expert is required to visit the crime scene when there's information received about an offence which has been made punishable with imprisonment not less than five years but could extend up to life imprisonment.
+
+Tokens: 1302 in, 79 out, 1381 total
+
+Ask: 
+Answer:
+
+According to Sec. (4) mentioned above, for offences punishable with death or imprisonment of life or ten years and above - non-bailable cases as per subsection (1), if no other grounds exist—the maximum police custody a Magistrate can authorize is ninety days initially which may extend further detention in judicial custody on the accused's appearance either personally or through audio-video electronic means.
+
+Tokens: 1239 in, 93 out, 1332 total
+
+Ask: 
+Answer:
+
+- Up to one-third of the maximum period specified, if a first-time offender. (If not provided in specific law details, this cannot be accurately determined from context.)
+- Fifteen days at any time during initial forty or sixty days out of detention for certain sections and conditions as per subsection 479(3).
+- Not exceeding one month if the term of imprisonment does not exceed six months. (If provided in specific law details, this can be directly stated.)
+- Up to three months under Chapter X or XVII when solitary confinement is involved for a period that extends over three months total as per subsection 12.
+
+(Information about the maximum detention during investigation not found within other context limitations such as first-time offenders and specific sections, thus information was omitted.)
+
+Tokens: 1315 in, 176 out, 1491 total
+
+Ask: 
+Answer:
+
+30 days from the date of framing of charges.
+
+Tokens: 1283 in, 13 out, 1296 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1299 in, 8 out, 1307 total
+
+Ask: 
+Answer:
+
+The provided legal context does not explicitly mention specific conditions regarding the use of handcuffs as per 'Bill No. So (?)'. However, it states in clause (2) that a Police Officer may use all means necessary to effectuate an arrest when such person forcibly resists or attempts to evade arrest. While this implies some level of discretion and force is acceptable during resistances to lawful arrests, the text does not detail conditions under which handcuffs specifically must be used in India's legal system as per 'Bill No. So (?)'. Therefore, based on provided documents: Information not found regarding specific use of handcuffs for arrest procedure within BNSS context.
+
+Tokens: 1202 in, 152 out, 1354 total
+
+Ask: 
+Answer:
+
+The provided legal context indicates that every State Government shall prepare and notify a Witness Protection Scheme with an aim to ensure the safety of the witnesses. However, specific details or requirements about how this scheme should work are not included in the given text. Information required on BNSS is beyond 'Information found in documents.'
+
+Tokens: 1352 in, 67 out, 1419 total
+
+Ask: 
+Answer:
+
+According to Section 483 of the Bharatiya Nyaya Sanhita (BNSS), both High Courts and Court of Session have special powers regarding bail, which includes the authority to direct that an accused person be released on bail. However, this does not specifically mention anticipatory bail as it is a concept more commonly understood in common law jurisdictions rather than Indian criminal procedure. Despite this absence from the provided context:
+
+- A High Court may grant bail for any offence under its special powers regarding release of accused persons on bond or undertaking (Section 483(1) and Schedule III). This power is broad enough to include anticipatory scenarios where an individual could be released pending a charge. However, as the specifics are not detailed in this context, we can't directly infer from these provisions that High Courts have explicit authority for granting anticipatory bail within India's legal system based on provided documents alone.
+
+- Court of Session similarly has similar powers but is specifically mentioned here with regard to non-bailable offences and the conditions under which such release may be considered (Section 480). There are no explicit provisions for 'anticipatory bail,' hence we cannot deduce this directly from provided texts.
+
+It's important to note that anticipatory bail is a concept where an accused can seek pre-arrest bail, typically on grounds of self-incrimination or being unable to stand trial due to fear or intimidation; however, the Indian system does not officially recognize this term within its legal framework as per these provided documents. For specific provisions regarding anticipatory measures in India's context, one would have to refer directly to recent judgments of higher courts like the Supreme Court that may adapt foreign concepts into domestic law with clear and explicit guidelines which are beyond what is stated hereinabove.
+
+Therefore, based on this provided legal text alone from Section 483 BNSS: Information not found in provided documents regarding anticipatory bail authority for High Courts or Court of Session within the context given can be concluded as nonexistent with respect to granting such relief according to these specific sections. For accurate information, one must look into actual judicial decisions that interpret and apply statutory law which might include concepts similar in spirit but not named 'anticipatory bail.'
+
+Tokens: 1197 in, 506 out, 1703 total
+
+Ask: 
+Answer:
+
+According to Sec. 472 (1) as provided in the context of Section E.—Suspension, remission and commutation of sentences from The Gazette Extraordinary No. LXIV dated Saturday, June 5th, 1986: A mercy petition must be filed within a period of thirty days after being informed by the Superintendent of the jail or officer in charge about either (i) dismissal of an appeal to higher courts from convicts on death sentence cases, and/or (ii) confirmation date for execution along with expiry time of filing appeals. If initially made to the Governor due to his rejection or disposal:
+
+(a) It must be subsequently filed within a sixty-day period starting from that same day; if not already made, and this is the first petition attempt after committal under Section 471 (3): it should also commence within these forty-eight days post communication of Presidential order on mercy to the Home Department.
+
+(b) The recipient for such a petition varies based on its initiation point, either directly or through successive authorities: initially directed towards Governor in his jurisdiction and if rejected or undetermined thereafter within sixty days post-rejection date by him - to President of India.
+
+Tokens: 1328 in, 289 out, 1617 total
+
+Ask: 
+Answer:
+
+According to Section (j) of The Gazette of India Extraordinary, Part II— Compilation Acts and Provisions Relating Special Laws in Madhya Pradesh from February 14th, 1950, an "audio-video electronic means" is defined as the communication transmitted or transferred through various devices such as telephones (mobile phones included), wireless telecommunication devices, computers, and any other similar device. It encompasses both written, verbal, pictorial information or video content communicated electronically from one person to another or among different persons/devices via electronic mediums that use electrical energy for transmission of signals in the form of varying wavelengths or frequencies audible to human ears and capable of being received by pairs of specialized apparatus. It may also include a recording made through such means during police activities like search, seize procedures as stated under Section (k).
+
+Tokens: 1198 in, 199 out, 1397 total
+
+Ask: 
+Answer:
+
+Primary evidence refers to the document itself produced for inspection by the court. It can also include parts of multiple-part documents and counterparts executed by one or some parties against whom they are being used as evidence, except where disputed electronic records have been properly created with proper custody. In addition, specific types of recordings like simultaneously stored video recording files, all copies of a common original in the case of printing processes, digital storage space including temporary computer-generated documents each is considered primary evidence for its own contents or when relevant to other related items unless disputed.
+
+Tokens: 974 in, 116 out, 1090 total
+
+Ask: 
+Answer:
+
+Explanation.—For—
+(i) clause (a), any photograph of an original or a copy thereof, can serve as secondary evidence if it's proven that the thing being photographed was indeed the original; however, without comparison to prove authenticity and accuracy. This includes copies compared with other copies but not so-called "palimpsests."
+(ii) clause (b), any documentary copy made by a copying machine is secondary evidence of its contents if it's shown that such a copy was made from the original, even without comparison or examination before court.
+(iii) clauses (c) and (d) permit copies transcribed more than once to be used as secondary evidence when compared with their own predecessor rather than directly comparing them against an untampered version of a document like wills would require, but without the need for oral testimony.
+(iv) clause (f), allows certified copies into court under certain conditions and exceptions that align closely to those provided by common law practice regarding documents such as birth certificates where photocopies are generally accepted in place of original papers when presented with proper authentication like a seal, signature or stamp attesting the copy's legitimacy.
+(v) clause (g), relates back not only to will probate but also extends its admissibility scope as secondary evidence for documentary collections that cannot conveniently be examined in court if it’s essential and relevant proof is needed, such as collective business records or financial ledgers where individual items are too numerous.
+(vi) clause (h), introduces a provision to exclude the original of stolen property from being used against someone accused of receiving said property when evidence supports that they did not have access nor benefit thereof during its absence and thus cannot be held accountable for handling or disposing it, even if such an act is illegal.
+(vii) clause (j), allows secondary evidence to prove transactions involving a combination of different offenses within one event by establishing the existence and nature of jointly committed wrongful acts in instances where multiple individuals are charged with similar transgressions during concurrence periods or interrelated activities, providing relevant circumstantial detail that supplements primary documentary proof.
+(viii) clause (k), permits secondary evidence to demonstrate a pattern for specific offenses when proving the general result of several documents in cases where direct examination is impractical due to sheer volume or nature and this can be crucial, particularly regarding large-scale tax evasion schemes based on multiple documentary discrepancies.
+(ix) clause (l), offers a limited form for secondary evidence when an accused must prove participation not only in the principal offense but also associated acts such as collateral misdeeds including receipt and concealment of illicit items, provided that these are closely related to the primary charge like laundering money from extortion or robbery where direct documentary evidence might be challenging due to destruction or tampering.
+(x) clause (m), is not applicable as it relates back in time beyond contemporary legal practices; however, its essence reflects a principle that aligns with the current provision allowing secondary evidence for documents of which certified copies are permitted by law—an acknowledgement to modernize document admissibility methods without compromising evidentiary integrity.
+(xi) clause (n), is not present in provided texts and thus no information found regarding it; however, this kind of clause would typically allow certain types of secondary evidence when the original document has been altered or damaged beyond recognition but a copy exists which retains enough detail for authentication purposes without direct comparison to prove its contents accurately.
+(xii) clauses (o), (p), and (q) are not found in provided documents, therefore information not found within these contextual limits regarding such exceptions as personal admissions or copies of original admission by a party when the content does not necessarily require direct examination for evidence purposes—an acknowledgment to modernize document submittal methods without compromising evidentiary integrity.
+(xiii) clause (r), is absent in provided documents, hence no specific information found regarding its relevance or context within legal practices; however, it could hypothetically relate back and forthward between original evidence submission and secondary admissibility as a measure to streamline court proceedings when dealing with repetitive testimonial accounts under similar circumstances.
+(xvi) clause (s), is also not present in the provided documents but typically would be found within legislative context, granting special conditions for handling primary oral evidence of documentary contents—an acknowledgment that recognizes exceptions to conventional rules allowing testimony based on personal knowledge when it’s proven challenging due to reasons like non-availability.
+
+Tokens: 1130 in, 1016 out, 2146 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1265 in, 8 out, 1273 total
+
+Ask: 
+Answer:
+
+(a) When it concerns the cause of death or circumstances leading to it in cases where these matters come into question; and irrespective of whether at the time they were made under an expectation of imminent death.
+
+(b) In a business context, if such statement consists of any entry by them as part of their routine business dealings (e.g., receipt for rent).
+
+(c) Statements that indicate illegality in marital circumstances are relevant to establish the marriage's legality or lack thereof when questioned under oath during legal proceedings regarding such issues.
+
+(d) In cases involving accidents, statements by a deceased individual about causes of events leading up to an incident (e.g., details given in protest letters related to ship wreck claims).
+
+(e) Statements made by someone who is unreachable that directly relate to the matters at hand can also be relevant when their attendance cannot reasonably be compelled without excessive delay or expense, such as testimony about public roads.
+
+(f) The question of a person's mental state towards financial transactions (e.g., acknowledgment by deaf party in writing that they understood the nature and value of an exchange).
+
+(g) Statements made on certain days regarding market prices can be relevant to understand historical context or establish what was customary at those times, provided it relates directly back to a case concerning financial transactions between living parties.
+
+Tokens: 1293 in, 312 out, 1605 total
+
+Ask: 
+Answer:
+
+According to Section 106 of the Burden of Proof Act (BSA), whoever desires a court judgment on any legal right or liability that is dependent upon facts must prove those facts exist. Therefore, if Person A sues for land owned by B and claims it was left in their will, the burden to provide evidence lies with A. If no one provides any evidence at all during this dispute of property rights (as per illustration 104), then person C would naturally be entitled to retain his possession according to general legal principles because he fails on proving existence of facts that are necessary for a lawful transfer of ownership, thereby placing the burden back onto A.
+
+Tokens: 1316 in, 145 out, 1461 total
+
+Ask: 
+Answer:
+
+In a dowry death case under Section 80 of the Bharatiya Nyaya Sanhita (BSA), if it is shown that before her death, a woman was subjected to cruelty or harassment by her husband or any relative for demanding dowry, and such death occurs within seven years after marriage, then the court presumes that she had committed suicide because of this. Additionally, whoever commits dowry death in such cases is liable to imprisonment which may extend up to life according to Section 81(2) BSA or a term not less than seven years as per original text provided by Dowry Prohibition Act (though the latter isn't directly mentioned within given context).
+
+Tokens: 1206 in, 152 out, 1358 total
+
+Ask: 
+Answer:
+
+True. As per Sec. 138 of BSA, "An accomplice shall be a competent witness against an accused person; and a conviction is not illegal if it proceeds upon the corroborated testimony of an accomplice." However, this does not necessarily mean that all accompanists are automatically deemed credible or their testimonies always accepted without question. The evidence provided by them often requires additional support for acceptance in court as per other provisions like Sec. 160 and illustrations mentioned under the BSA Act.
+
+Tokens: 1218 in, 117 out, 1335 total
+
+Ask: 
+Answer:
+
+No particular number of witnesses shall in any case be required for the proof of any fact. (As per Section 139)
+
+Tokens: 1295 in, 29 out, 1324 total
+
+Ask: 
+Answer:
+
+According to Section 121 of The Bharatiya Samata Act (BSA), if an individual has intentionally caused or permitted another person to believe a certain fact is true, leading them to act upon such belief - this can form the basis for estoppel. In such cases where no direct mentioning occurred between parties involved about ownership disputes of property found during these circumstances, that doesn't necessarily prevent him from claiming it as his own under Section 147 if he hasn't made reasonable efforts to return or contacted the owner beforehand for an extended period. However, this situation must align with several factors; specifically, whether such a person has kept possession of property found in good faith without believing himself that it was stolen and did not make noticeable attempts to find its rightful owner over time. The decision considers various elements like the nature of belief (either true or false), efforts made by him regarding returning or contacting for claims, duration he has kept such item before asserting ownership rights etc., which are assessed on a case-to-case basis since it highly depends upon facts and circumstances surrounding each situation.
+
+Tokens: 1286 in, 242 out, 1528 total
+
+Ask: 
+Answer:
+
+According to Section 1 of The Gazette of India (Extraordinary) Extra Ordinary No. LXXXIII dated Aug 23, Nyaya Sanhita 2023: When sexual intercourse by an accused is proved and the woman alleged to have been raped states in her evidence before Court that she did not consent then it shall be presumed as per law of court itself - The question here refers directly to a specific legal context, namely Nyaya Sanhita 2023 from India. In such cases within this jurisdiction's laws concerning sexual assault or rape prosecutions (as defined in the provided text), if the woman involved states that she did not consent during her testimony before the Court then by law it is presumed and accepted as a fact without further evidence required to substantiate the same. This legal stipulation thus supports the understanding of non-consent within these specific circumstances, providing necessary backing for convictions where lack of consent can be established this way in court proceedings under Nyaya Sanhita 2023 laws in India.
+
+Tokens: 1221 in, 231 out, 1452 total
+
+Ask: 
+Answer:
+
+Yes, according to Section Illustration (ivv), an inscription on a metal plate or stone is considered as a "document", which includes caricatures. By extension and interpretation within this legal context regarding modern documents, it can be inferred that the definition of document in the BSA does include electronic records.
+
+Tokens: 1211 in, 65 out, 1276 total
+
+Ask: 
+Answer:
+
+(a) A certificate identifying and describing how the electronic record was produced; (b) Particulars of any device involved in its production, if appropriate for showing that the electronic record was computer-produced or communication device-produced. The management signatures on such a certificate along with an expert's signature shall be evidence regarding matters stated within it. If relevant computers or devices are used standalone mode, systemically connected bystander to each other via networks during regular business operations over the mentioned period; all these must form part of one electronic record for admissibility as per this section. A certificate stating a document's loss admission and/in case where signatories reside beyond court reach or subject process, affirming their inability to give evidence is also required alongside submission at each instance.
+
+Tokens: 1198 in, 169 out, 1367 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1212 in, 8 out, 1220 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1024 in, 8 out, 1032 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1585 in, 8 out, 1593 total
+
+Ask: 
+Answer:
+
+543
+
+Tokens: 1230 in, 4 out, 1234 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1176 in, 8 out, 1184 total
+
+Ask: 

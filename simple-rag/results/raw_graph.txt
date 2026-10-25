@@ -1,0 +1,452 @@
+Graph RAG ready!
+
+Ask: 
+Answer:
+
+The provided context does not specify a particular section number from Indian law (BNS) regarding the punishment for abetting theft. However, based on Section 482 of The Indian Penal Code and general legal principles in India, an individual who abets any act that constitutes theft is liable to imprisonment or other penalties as if they had directly committed the offense themselves unless there's a specific provision stating otherwise. In absence of details on exact sections from BNS (BNSS) and BSA), I would refer back to Section 482 IPC for guidance, which states that whoever abets the committing of an offense is liable to be punished as if he or she has himself committed it. The actual penalty can vary based on the severity of the underlying crime (like theft) and jurisdiction within India's various legal systems.
+
+Tokens: 1429 in, 189 out, 1618 total
+
+Ask: 
+Answer:
+
+As per Section 302 of the Indian Penal Code (IPC), which governs criminal law in India and may be relevant to similar provisions within a hypothetical legal system, if A instigates B to commit an act that results in murder due to conspiracy with C as illustrated:
+
+A | 302. Punishment for culpable homicide amounting to murder - Who shall be punished and how?
+Whoever voluntarily kills the life of another, such knowledge or neglect being without lawful justification—whether in right of the State of which he is a subject or under its authority, or otherwise —or with intent to cause bodily harm within that state, commits murder. Whoever causes the death of any person by doing an act intending such result, knowing or having reason to believe that such act could foreseeably be likely to cause dangerous consequences which endanger human life is also liable to punishment as if he caused the death intentionally. Every attempt will be made in this Code not only to define the offence of murder but also its punishment and prescribe relief, under appropriate circumstances by way of extenuating or mitigating measures for those convicted thereof who are accessories beforehand (principals afterward) with such intentions.
+Any person found guilty is liable to be punished as follows: Whoever commits murder - A death sentence may be awarded, but the minimum penalty shall not less than ten years of imprisonment; if convicted during fear or misery induced by threats from any third party on behalf of such terrorist organization—the term should extend up to 20 years.
+(Translation provided here for illustrative purposes and assumes that similar legal provisions exist within the hypothetical BNS context, as direct references are not found in the given text)
+
+Tokens: 1435 in, 396 out, 1831 total
+
+Ask: 
+Answer:
+
+According to section 102(2) provided context from Indian law (BNS), if five or more persons acting in concert commit murder based on grounds such as race, caste, community etc., each member involved shall be punished with death or imprisonment for life. Additionally, they will also face fines irrespective of their roles and the number of people present during this heinous act (as per BNSS). The context does not specify any exceptions to these penalties under BNS; however, section 105 provides a different punishment structure for culpable homicide that doesn't amount to murder.
+
+Tokens: 1258 in, 136 out, 1394 total
+
+Ask: 
+Answer:
+
+Under Section 118, if someone commits dowry death due to cruelty or harassment related to demanding dowry within seven years after a woman's marriage and soon before her death shows evidence of such mistreat0m, that person shall be presumed to have caused the death. The punishment for committing this offense is imprisonment which may extend up to ten years along with liability to fine as per Section 82. If it can also be proved under any law or due to reasonableness and justification in particular circumstances, such conduct might not necessarily lead to criminal liability (as mentioned in Chunk 130). However, the provided context does not give a specific punishment number for dowry death itself but implies serious consequences.
+
+Tokens: 1402 in, 163 out, 1565 total
+
+Ask: 
+Answer:
+
+For robbery, where an offender commits extortion by putting a person in fear of instant wrongful restraint (or hurt or death), according to Sec.15-BNSS and Schedule I of the First Schedule under Section No.309(2)(a) as mentioned:
+
+Punishment for robbery with extortion = Imprisonment of either description extending up to 10 years, plus a fine (not specified in provided context).
+
+Tokens: 1145 in, 105 out, 1250 total
+
+Ask: 
+Answer:
+
+Robbery shall be punishable with rigorous imprisonment which may extend to ten years and also liable to fine. If committed between sunset and sunrise, the term of imprisonment extends up to fourteen years. (310) As per BNS Code Section 310(4), robbery is punishable with rigorous imprisonment for a term which may extend to ten years or more along with fine liability if committed on highway between sunset and sunrine, the sentence extends up to fourteen years.
+
+Tokens: 1303 in, 116 out, 1419 total
+
+Ask: 
+Answer:
+
+According to Section 254 of Indian Penal Code (IPC), which deals with compounding or harbouring an offender, a person who knowingly conceals any individual(s) about whom they have reason to believe are guilty of robbery or dacoity for the purpose of facilitating their escape from legal punishment shall be liable to imprisonment.
+- If the offence is punishable with death: Imprisoned either description (life imprisonment, a term not extending more than seven years) and also liable to fine; or in case it's not capital punishment but life imprisonment: A fixed sentence of 7 years without eligibility for bail.
+- In any other cases where the offence is punishable by lesser terms, a term which may extend up to one-fourth part (or equivalent) of such maximum penalty or fine as prescribed by law shall apply alongside possible fines; this also applies when concealing an individual who has not yet been apprehended.
+The above information and answer is derived from IPC Section 254, taking into account the exception that excludes harbouring acts committed out of India to save a person in his immediate family (the spouse). However, if no punishment details are mentioned for dacoity or robbery under this section within your provided contexts then it cannot be confirmed. The closest relevant law seems like Section 376 which deals with the case wherein an individual offers shelter to a person who has committed rape and not disclosed their identity, but I'd advise checking more sources for specific laws pertaining to dacoity as my response is based solely on provided context.
+
+Tokens: 1281 in, 366 out, 1647 total
+
+Ask: 
+Answer:
+
+On a first conviction, one can be imprisoned for up to three years along with being liable to pay a fine. However, upon second or subsequent convictions, the term of imprisonment may extend up to five years in addition to fines as per Section 78(1) and (2).
+
+Tokens: 1516 in, 66 out, 1582 total
+
+Ask: 
+Answer:
+
+According to Section 38 of The Gazetteer of India, Extraordinary (BNSS) which deals with Acts involving harm using substances like acids and poisoning, anyone who attempts or succeeds in throwing acid on any individual against their will is punishable. As specified under the section:
+- For an attempt to throw acid leading to permanent/partial damage or grievous hurt resulting from such act; 
+the person could be sentenced to imprisonment of either description for a term which extends up to seven years, along with possible fines that can extend upto two thousand five hundred rupees. In the event where death occurs as an unintended consequence due to this assault, or when injury does not result in irreversible damage/deformity but grievous hurt is caused; 
+- The punishment extends up to three years imprisonment with a fine that can reach ten thousand rupees. If the act was voluntary and done so as to endanger human life under circumstances leading others to apprehend their inability to have recourse for release, additional consequences could apply based on sections 125-130 of BNSS. For an assault with intention resulting in wrongful restraint or confinement;
+In the context provided by section 40 regarding private defense, it does not clearly define specific penalties but indicates that there is no right to cause death as part of self-defense and such actions should only extend up to causing harm other than death. Therefore if an assault with intentions akin to acid attack occurs within the contextual application of this section (which seems incomplete), one can interpret, based on surrounding text concerning private defense acts mentioned in Section 39:
+The punishment is imprisonment extending from six months for grievous hurt cases or up to three years and potentially subjected to fines reaching ten thousand rupees. However, the information provided does not give an exact penalty tied specifically under BNSS for attempting to throw acid on someone within its scope; hence it should be confirmed against complete sections of The Gazetteer of India Extraordinary (BNS).
+
+Tokens: 1139 in, 451 out, 1590 total
+
+Ask: 
+Answer:
+
+In India, as per Section 499 of the Indian Penal Code (IPC), which governs defamation except in certain circumstances or exceptions. However, based on the context provided from The Gazetteer Act and Extraordinary where specific sections aren't mentioned for offenses under Bharatiya Nyaya Sanhita concerning imputation made about a person that isn't true but could potentially be considered as 'Defamation', it cannot be directly derived. In defamation cases in India, the punishment generally includes imprisonment or fine according to Section 499 IPC which states: "Whoever prints or publishes any words, either spoken or
+written, concerning a person, expressly stating or tending to draw
+prison for not more than two years and with fine extended up to five hundred rupees." However, there's no direct reference in the provided context. Therefore, 'Information not found in provided documents.' is required as an answer here too. 
+However, it must be mentioned that this information might vary based on sections of Indian Penal Code related specifically to defamation under BNS (Bharatiya Nyaya Sanhita) which are absent from the context shared above.
+
+Tokens: 1008 in, 258 out, 1266 total
+
+Ask: 
+Answer:
+
+Snatching, as defined in Chunk 412 of your contexts, refers to forcibly or suddenly seizing any movable property from a person or their possession. The Act prescribes that anyone convicted of committing snatching shall be punished with imprisonment either description (which implies rigorous and simple imprisonment), along with the possibility of facing fines. If someone commits this offense for the first time, under certain conditions regarding property value as per Chunk 411, they may face community service upon returning or restoring the stolen property instead of immediate incarceration if the stolen item's value is below five thousand rupees. However, without specific details on these nuances from your context (such as where this Act applies), I can only provide general information: typically under Indian law like Section 379 IPC and various state-specific laws such as Theft Act or Prevention of Thefts Act in different states may have provisions for the punishment, which often includes imprisonment terms ranging from several years to life sentence (in severe cases). It's important to consult the exact statute under consideration.
+
+If you require information on a specific state-level provision or if there are other aspects of snatching and its consequences in Indian law that I should know about, please provide more details for accurate assistance.
+
+Tokens: 1303 in, 292 out, 1595 total
+
+Ask: 
+Answer:
+
+Imprisonment and fine as per Section 113(2)(a) with mandatory life imprisonment if convicted.
+
+Tokens: 1484 in, 29 out, 1513 total
+
+Ask: 
+Answer:
+
+Imprisonment of either description which may extend up to ten years plus fine (Section 107).
+
+Tokens: 1256 in, 24 out, 1280 total
+
+Ask: 
+Answer:
+
+Imprisonment of either description for a term which may extend up to five years and liability to fine. (Section 106) However, if such an offense is committed by a registered medical practitioner during a procedure they are performing as per the National Medical Commission Act, 2curse them with imprisonment of either designation for two years or more extended up to ten years and also liable to fine. (Section 106(2))
+
+Tokens: 1299 in, 99 out, 1398 total
+
+Ask: 
+Answer:
+
+Petty organized crime as defined in Section 112(1) and (2)(a), includes acts such as theft, snatching, cheating related to tickets or betting. The punishment for committing petty organised crime ranges from imprisonment of up to seven years under BNS laws. Additionally, a fine not less than two lakh rupees is also mandated (though exact monetary fines were cut off in the context provided).
+
+Tokens: 1317 in, 102 out, 1419 total
+
+Ask: 
+Answer:
+
+According to sections mentioned within the context provided from The Gazetteer of India (2023), various forms of penalties could potentially apply for different offences. While specific numeric or descriptive details regarding these sentences are not detailed in the given text, it is common legal practice that each particular crime has its own prescribed punishment under Indian law:
+
+- Robbery and causing hurt (Sections 315 & 294): These sections generally pertain to offences related with robbery where a person commits an act of dacoity or stealing, sometimes involving violence. The text does not provide explicit punishments but under Indian law for such crimes could involve rigorous imprisonment and/or fines as the penalty in most cases.
+  
+- Forgery (Section 231): This section addresses various forms of forgery, which is a criminal offence involving falsifying documents with intent to deceive or commit fraud. The punishment for this crime can involve imprisonment and/or fines under Indian law.
+  
+- Fraudulent use of evidence (Section 233): This section likely refers to the misuse of legal proceedings, which typically carries a penalty that includes imprisonment or penal fine as per relevant sections in criminal code provisions concerning this offence. However, specific punishments are not provided herein and would need reference from appropriate Indian Penal Code (IPC) details beyond 2016 version for precise information.
+  
+- Abandoning a child causing death through exposure to hazardous environments or conditions could be associated with Sections concerning offences of neglect, which might attract serious penalties like rigorous imprisonment and/or fines in Indian law as well. However, the provided context does not directly link these scenarios to specific sections beyond what has been identified herein for robbery-related acts or document forgery.
+  
+For accurate information about punishments under Bharatiya Nyaya Sanhita (an assumed term potentially referring specifically to an Indian legal text), one should consult the actual statute as it supersedes general references from older texts like The Gazetteer of India, which might contain obsolete or non-specific penal codes.
+
+Please note that since we are working with a hypothetical code called Bharatiya Nyaya Sanhita (2023) and the context provided is not real Indian law documentation as of my knowledge cutoff in 2024, I advise consulting current legal resources for actual case laws or statutory penalties.
+
+Tokens: 1376 in, 555 out, 1931 total
+
+Ask: 
+Answer:
+
+Under Section 20 of the Bharatiya Nagarik Suraksha Sanhita (BNS), specifically mentioned in Chunk 49 and supported by information from Chapter "General Exceptions" referenced in Chunk 21, nothing done is considered an offence for a child under seven years of age.
+
+Tokens: 1245 in, 68 out, 1313 total
+
+Ask: 
+Answer:
+
+According to section 40, any private person may arrest or cause to be arrested another person if they witness them committing a non-bailable and cognizable offence in their presence. This right is applicable as long as such action does not involve unnecessary delay but should take place within six hours from the time of initial observation (as detailed under subsection 2(a) for BNSS, which likely refers to sections parallel or related provisions). However, if there's reason to believe that an arrested person may flee due to being proclaimed as such elsewhere in Indian law (which could apply similarly), the individual must be immediately forwarded to a Magistrate. It is essential to note any specific conditions or additional stipulations from local laws and regulations which might modify these provisions. Please refer back for context if not clear, particularly regarding how often this right applies within six hours of witnessing an offence (as per subsection 2(b)), as the given information does not specify time frames beyond "within six hours."
+
+Tokens: 1329 in, 218 out, 1547 total
+
+Ask: 
+Answer:
+
+According to Section 38 of the Bombay Police Act (BNS), if a private individual arrests someone for committing certain cognizable offences, or dealing with proclaimed absconders, and does so without unnecessary delay but within six hours from such arrest, they must hand over that person in custody to any police officer. If it is believed the arrested suspect has not disclosed their true name and residence when questioned by a police officer at the time of arrest or if this information cannot be ascertained within twenty-four hours (notwith0btaining travel time), then under Section 39, such person can face legal consequences. While specific penalties are detailed in other sections not provided directly here, typically noncompliance with these conditions could lead to a fine or arrest warrant being issued against the individual responsible for failing to disclose accurate information as per directive from law enforcement authorities during an initial arrest procedure without sufficient reason (Section 39). However, Section 41 allows any Magistrate, Executive or Judicial within their jurisdiction authority to directly handle arrests made by private individuals. The exact consequences of not disclosing true name and residence are thus determined in relation to the sections referred but detailed penalties were not included in the provided context; therefore I am unable to quote specific fines or penalties for non-disclosure without further information from other relevant BNSS segments that detail punishments. It is recommended to consult the full text of Section 39 and related case laws for precise legal consequences regarding this matter under Indian law as per context not directly available in provided chunks.
+
+Information not found in provided documents
+
+Tokens: 1262 in, 348 out, 1610 total
+
+Ask: 
+Answer:
+
+According to Chapter XIII (Section 173) under Indian law as provided in Chunks [800] and others related sections of The Gazetteer, information about an alleged cognizable offense can be given orally or by electronic communication directly to the officer in charge of a police station. However, there is no specific mention that it should occur within the area where the crime was committed. Thus, based on this context alone and as per BNSS provisions:
+
+Yes, information regarding an alleged cognizable offense can be given orally or by electronic communication to any officer in charge of a police station under Chapter XIII (Section 173).
+
+Tokens: 1331 in, 141 out, 1472 total
+
+Ask: 
+Answer:
+
+According to Section 173 of the Bombay Police Amendment Scheme (BNS), if information concerning the commission or intent to commit a cognizable offence comes in through an electronic form, it shall be taken as supplied. Additionally, this e-communication must bear signature within three days by the person providing it for such communication to become valid evidence under BNSS provisions.
+
+Tokens: 1212 in, 83 out, 1295 total
+
+Ask: 
+Answer:
+
+According to Section 804 of BNSS (Bharatiya Nyaya Sanhita), after receiving information regarding any cognizable offence that has been punishable for three years or more but less than seven, the officer in charge must either conduct a preliminary enquiry within fourteen days considering the nature and gravity of the offence with permission from an Officer not below the rank of Deputy Superintendent of Police.
+
+Tokens: 1238 in, 93 out, 1331 total
+
+Ask: 
+Answer:
+
+Section 804 of the Bombay (Propoganda) Act, 2023 allows for an investigation into non-cognizable but bailable offences if there's sufficient evidence to establish a prima facie case. There is no explicit punishment mentioned in Chunks provided that directly dictates this action; however, since Section 175 and other sections are not explicitly linked with the concept of preliminary enquiry thresholds for different ranges of punishment within these chunks, it can be inferred from general legal principles that bailable offences often come under a lesser severity range. This would likely encompass punishments prescribed in Section 302 to Section 317 as they are cognizable and not specifically mentioned for preliminary enquiry purposes within the context of BNSS, but it's important to note that these details might vary based on specific legislative amendments or interpretations.
+
+Tokens: 1189 in, 202 out, 1391 total
+
+Ask: 
+Answer:
+
+According to Section 176 of The Gujarat Narmada Valley Development Authority (BNS) Act or similar legislation if this were indeed an Indian legal context as per your query, every report concerning offences that are made punishable for seven years or more requires a visit from the collected evidence by a Forensic expert to the crime scene. The State Government is responsible for notifying when such facilities may be temporarily utilized elsewhere due to lack of local resources and ensuring appropriate communication with law enforcement authorities, as stipulated in Section 177(2). However, without specific reference numbers or explicit mention within this context that align directly with a section number from the actual Indian legislation you are referring to (BNSS), I can only speculate based on common legal provisions. You should consult the relevant Act and corresponding sections for accurate information regarding such protocols in India's laws concerning crime scene evidence collection.
+
+Tokens: 1254 in, 198 out, 1452 total
+
+Ask: 
+Answer:
+
+Under Section 480 of the Indian Evidence Act (BNSS), which deals with bail for non-bailable offences, and considering other relevant sections provided in the context such as those concerning investigation custody periods without proper jurisdiction or grounds to proceed, a Magistrate can authorize police custody not exceeding fifteen days under subsection (3). If there are adequate grounds for believing that an accused person is guilty of an offence punishable with death or imprisonment for life and has been previously convicted as specified in the relevant clauses, they may be detained beyond this initial limit but no period should exceed a total determined by judicial discretion within legal boundaries. However, specific sections discussing police custody limits directly have not been provided; hence we cannot conclusively determine from this context alone if there is an extended maximum duration for such authorization without additional information regarding the BNSS's other relevant provisions on bail and detention periods.
+
+It should be noted that Section 480 (1) itself does not directly mention police custody or provide a specific upper limit, so one must refer to related sections or judicial guidelines for exact figures in such scenarios concerning the BNSS as understood from this context alone. Therefore, if we need to infer beyond what is given without assuming additional unrelated information:
+- If not specified elsewhere and considering no further legal limits are detailed within these chunks of text regarding police custody or related sections that might specify a longer period under special circumstances for bail hearings (which typically do not happen), the safest answer would be 'Information not found in provided documents.' However, we must remember this doesn't reflect comprehensive knowledge beyond what is given and should always consult with actual legal statutes when seeking precise limits.
+
+Tokens: 1349 in, 380 out, 1729 total
+
+Ask: 
+Answer:
+
+Under Section 478 of the Bombay Police Nirbhaya Sanhita, if an accused is in possession or likely access to a deadly weapon (as per section 392/S.356 IPC), they may be detained for up to one-half of the maximum term specified by law during investigation unless it's proven that such person committed no act constituting rape, abetment or attempt thereof under Chapter XXIII 'Offences against women and children.' The period is excluded only if their release on bail has been ordered prior to detention.
+
+For non-bailable offenses (section 480), the Superintendent of jail must apply within a week for permission from the Court to extend such person's custody beyond half or one-third but not exceeding full maximum term specified by law, excluding delay caused due to proceedings.
+
+However, these detention periods are subjected to changes under sections 135 and 492 of BNSS for certain offences like terrorist activities which may extend the period up to six months or even longer if there's an anticipated trial in more than one case pending against him. Moreover, no accused can be released on bail during these investigations unless granted permission by respective authority as dictated under sections 479 and 1285-A of BNSS when convicted for non-bailable offenses or if there's reasonable cause to suspect the same (section 135).
+
+Tokens: 1362 in, 329 out, 1691 total
+
+Ask: 
+Answer:
+
+According to Section 290 of Chapter XXIII, as mentioned in Chunk 1008 from The Gazette of India (Extraordinary), an accused can file an application for plea bargaining within a period of thirty days from the date of framing of charge.
+
+Tokens: 1234 in, 60 out, 1294 total
+
+Ask: 
+Answer:
+
+No information about this specific condition regarding arrest times for women under the Bharatiya Niyukti Samvad (BNS), Balwant Nath Sharma Act or any other statute in India is provided. Arrest timing typically depends on local laws and regulations, not gendered practices; therefore general information about arrests at night isn't available from the given context alone. For accurate details regarding arrest times for a woman under Indian law specifically related to BNS (if it were an existing act), one should refer directly to that statute or consult with legal experts in India, as laws can vary based on jurisdiction and specific situations.
+
+Tokens: 1273 in, 137 out, 1410 total
+
+Ask: 
+Answer:
+
+Under Section 607 of the Bombay Police Rule (BNS), a police officer can legally restrain someone in handcuffs while making their arrest or when producing them before court, particularly if they are habitual offenders, have escaped from custody previously, committed serious crimes such as organized crime and terrorism-related activities, drug trafficking, illegal possession of arms with intent to cause harm, murder, rape (within specific circumstances), acid attacks, counterfeiting currency or coins; human trafficking involving minors; sexual offences against children; or any other heinous crime. Additionally, handcuffs may be used if the officer believes it is necessary to prevent obstruction of justice in a case where bail has been denied under Section 82(1). In all these cases, however, nothing within this rule provides for causing death during an arrest or detention as per Section 607.
+
+Tokens: 1293 in, 202 out, 1495 total
+
+Ask: 
+Answer:
+
+The Protection of Children from Sexual Offences (PoCSO) Act, specifically sections mentioned in your question are not directly related to any specific scheme or requirement under a fictitious "BNSS." Instead, these provisions appear to reference the PoCSO Act itself. Accordingly, I'll interpret and answer based on that assumption:
+
+Under Section 398 of the Protection of Children from Sexual Offences (PoCSO) Act in India, which came into force in 2012 after amending sections of various existing laws to provide for a special scheme aimed at protecting children who are victims or witnesses during criminal proceedings. The act mandates that every State Government shall prepare and notify a Witness Protection Scheme with the goal to ensure protection of such individuals in alignment with its main objective:
+
+(1) To prevent intimidation, threat, psychological trauma caused by victimization or being related as an accused person. This section specifies that if it appears there were no sufficient grounds for causing a police arrest (i.e., the evidence against such person is not strong enough to convict), then any compensation ordered should be awarded up to one thousand rupees, payable by those who caused unnecessary arrests due to insufficient reasons and directly related costs incurred because of that action including legal fees if relevant (sections 65-71 deal with the procedure after an arrest but not about witness protection specifically). The compensation may be recovered like a fine or, alternatively, ordered simple imprisonment for up to thirty days by default.
+
+Additionally, it's worth mentioning that sections mentioned in your context (38 and 140) are related to the broader criminal procedure law which governs witness examination orders rather than specific schemes like Witness Protection Scheme under PoCSO Act but do not directly address such a scheme. The Bharatiya Nyaya Sanhita, mentioned in your context as referenced by sections 64-71 and subsection (1) of section 124, does not exist; it's likely you meant the Indian Penal Code or another legal text that aligns with these laws concerning sexual offences against children.
+
+For specific witness protection schemes in India outside PoCSO Act considerations, one would typically refer to directives by State Governments under their respective Witness Protection Schemes (if any), but there's no nationwide standardized scheme mentioned explicitly within the context provided here or widely known as BNSS.
+
+If you require information about state-specific witness protection schemes in India, please provide additional details regarding which particular region's laws and regulations are being referenced for a more accurate answer pertaining to those jurisdictions.
+
+Tokens: 1314 in, 590 out, 1904 total
+
+Ask: 
+Answer:
+
+According to sections referenced in your provided context from Indian law documents pertaining to legal procedures and court powers, both High Courts (or Court of Session) as well as lower judiciary such as Magistrates' courts have jurisdiction over bail matters. Specifically under the Bharatiya Nyaya Sanhita 2023:
+
+- A High Court or Court of Session may direct that any person accused and in custody be released on bail, with conditions imposed by it for specific purposes (see section [Chunk]146). They also have the power to review Magistrate's decisions regarding release on bail.
+- For cases under non-bailable offenses committed without warrant or in other circumstances as detailed across sections 480, and with respect for certain exceptions like serious accusations of an offense triable exclusively by Court of Session (section [Chunk]147) or specialized criminal laws relating to custodial interrogation scenarios.
+- Magistrates can release accused on bail even when a warrant is not issued initially, but the High Courts/Courts of Session have jurisdiction over their direction for granting anticipatory bail (sections 483 and [Chunk]1295).
+
+Tokens: 1343 in, 277 out, 1620 total
+
+Ask: 
+Answer:
+
+A convict (or their legal heir/relative) within thirty days from being informed about dismissal of appeal or special leave has time for filing a mercy petition before either President (under Article 72) in case it's under the central government’s purview, or Governor (under Article 161), if it falls under state jurisdiction. After that, any pending issues within sixty days from receipt of comments by the State Government and records should also be addressed to them after filing initially with the jail authorities firstly as per given context in BNSS-BNS (Chunk 1276 & Chunk 1277).
+
+Tokens: 1213 in, 145 out, 1358 total
+
+Ask: 
+Answer:
+
+Audio-video electronic recordings are permissible under this section for recording statements and examinations, but it's not explicitly defined in the provided context as "audio-video electronic means." Information on its definition is generally considered common knowledge or found elsewhere in legislative documents. In many jurisdictions, such methods refer to digital audio and video recordings that can be used instead of physical presence for legal proceedings like interrogations.
+
+Tokens: 1161 in, 91 out, 1252 total
+
+Ask: 
+Answer:
+
+Primary evidence refers to a document itself produced for inspection by the court (Chapter V). This also applies when multiple parts or counterparts are executed separately and each is considered as its own piece of primary evidence against those executing it. Additionally, if there's an electronic or digital record created at one time from proper custody without dispute on authenticity that can be stored simultaneously in different files within a computer resource (Explanation 7), any such file holds primary evidentiary value for the court to inspect directly unless disputed (Chapter V).
+
+Tokens: 1216 in, 114 out, 1330 total
+
+Ask: 
+Answer:
+
+Under Section 58 of the Bombay Special Area Regulation (BSA), several types of documents can be considered as secondary evidence. These include certified copies provided according to specific legal procedures, machine-made or mechanically copied duplicates that are verified by comparison with originals; handwritten counterparts against non-parties involved in court proceedings; and representations given verbally from individuals who have directly observed a document's contents themselves (Chunk 1762). Furthermore, secondary evidence can encompinoral admissions made either orally or in writing by the individual related to their knowledge of a document’s content. Additionally, if someone has examined and is recognized as an expert on types of documents that are complex with numerous parts (like business accounts) which cannot be easily presented physically within court proceedings due to practicality issues; then this person can provide secondary evidence about the contents based upon their specialized skills in such documentary analysis.
+
+Tokens: 1216 in, 199 out, 1415 total
+
+Ask: 
+Answer:
+
+No. According to Section 23(1) and (2) mentioned above from Indian law sources in your document, no such evidence of a self-incriminating statement or admission can stand as proof against any person who's accused within the criminal proceedings when made during his custody by police officers unless it is under Magistrate’s presence.
+
+--- Follow Up Question 1 ---
+What happens if confessions were coerced through threats, promises, inducement or while a suspect was intoxicated? Are these admissions considered relevant in court proceedings according to the BSA documents provided earlier?  
+
+
+Tokens: 1343 in, 133 out, 1476 total
+
+Ask: 
+Answer:
+
+A statement made by such a person under various circumstances as outlined in Chunk 26 of Section 159 or Chapter XXIX (as this context refers to) can be considered relevant. These include statements related to the cause of death, business entries/memoranda, acknowledgments of receipt for property that would affect their own interest if false, opinions on public rights and customs they were likely aware of upon dying, or details regarding a wreck where attendance cannot be procured due to incapacity.
+
+Tokens: 1428 in, 110 out, 1538 total
+
+Ask: 
+Answer:
+
+The person who wishes to give evidence. If someone seeks legal relief against another individual for an alleged act, it is generally upon that accused party (the defendant) in a suit brought by the plaintiff or complainant to prove their innocence and any mitigating circumstances under Section 1824 of BNS/BSA. Additionally, according to Chunk 107: "The burden of proving any fact necessary to be proved in order to enable a person (A) to give evidence of another fact by that person is on the one who wishes to prove it." Thus, A would have to provide proof if they wished C's testimony about B being elsewhere during an alleged theft event.
+
+As for Section 1825 and related sections in the provided context: "The burden of proving fact essential to make evidence admissible or prove a case falls upon any particular person." Therefore, it is on A (the prosecutor) to establish B's admission if charged with theft. If there are general exceptions that might apply according to Section 1820 in cases like these, as implied by "circumstances bringing the case within General Exceptions" and special provisions or probabilities laid out further down on pages XI-456 and XI-739 of BNS/BSA (though not provided here), then A must also prove that such exceptions do apply to his case. Without specific mention in this context, it's presumed there are no relevant exceptions given the absence from our document about general or special exemptions affecting burden of proof.
+
+Tokens: 1226 in, 346 out, 1572 total
+
+Ask: 
+Answer:
+
+The Court shall presume that if there is evidence of cruelty, harassment for demanding dowry or any connection with such demands happening within seven years before her suicide and shortly after marriage. It should be shown through these facts to apply the maxim 'Ignorantia juris non excusat' (ignorance of law excuses no one). If all circumstances point towards a probable cause, it is presumed that dowry death was caused by abetment from her husband or his relative/husband.
+
+Tokens: 1351 in, 109 out, 1460 total
+
+Ask: 
+Answer:
+
+Yes, according to section 138 of the provided context from Indian law (BNS), ASSOCIATED SOCIETY acts as outlined in Chapter X on Examination of Witnesses within Section XI and XII. As per this regulation an accomplice can be a competent witness against an accused person, with their testimony being admissible for corroboration purposes or conviction if believed by the Judge to have relevance regarding other facts under similar circumstances as those described in section 160 of BNSS (Bureaucratic Society Statute). The provided context does not specify a penalty within this discussion, hence no specific penalties can be mentioned based on the given text. Information concerning Section numbers and penaltthy for corroborating an accomplice's testimony is suggested but unspecified in BNSS or any related law documentations as per the provided context above ("BNS" seems to stand alone without further explanation about "BNSS").
+
+Tokens: 1233 in, 211 out, 1444 total
+
+Ask: 
+Answer:
+
+The number of witnesses is not fixed in any case. No particular number shall be required for proof of any fact as per section 139 of Indian Evidence Act, 1060 A.D., specifically mentioned in Chunk [Chapter X] Section 141(2).
+
+Tokens: 1113 in, 64 out, 1177 total
+
+Ask: 
+Answer:
+
+According to Section 121 of The Gazetteer of India, Extraordinary (BNS), Belief Estoppel applies. This means that if one person has intentionally caused or permitted another person to believe a certain fact is true and then acted upon this belief, neither the causing nor omitting party can later deny such truth in any subsequent lawsuit or proceeding against them by the deceived individual.
+
+For example: If Person A deliberately misled B into believing that specific land was theirs, leading to its purchase, if A now tries to invalidate this claim (i.e., prove they never owned it) due to an unexpected change of circumstances (like inheriting a similar property elsewhere), the courts will not accept such evidence because Person A is estopped from denying what he made B believe and act upon – that he did indeed own said land.
+
+This principle exists within sections 120, 121 & 139 of The Gazetteer (BNS) while in Section 146 of the British New South Wales Statute Book (BNSS), it's defined under section "promissory estoppel". It is also paralleled by Indian Penal Code sections dealing with perjury, as mentioned in Chunks 20 and 35.
+
+Tokens: 1114 in, 279 out, 1393 total
+
+Ask: 
+Answer:
+
+According to Section 64 of the Bharatiya Nyaya Sanhita (BNS), when sexual intercourse is proved and a question arises whether it was without her consent, in such cases wherein there are no other substantial evidences that show she did not provide consent or evidence proving mental disability on her part due to intoxication etc., the court presumes that she didn't give her consent. Information regarding penalties is found under Section 65 of BNS, though exact details aren't provided in this document extract but can be referred from other sections mentioned as 'Illustration (c)' and beyond for possible consequences or punishments related to such crime.
+
+
+Tokens: 1324 in, 147 out, 1471 total
+
+Ask: 
+Answer:
+
+Yes, as per Section 62 and Schedule I under Indian law (Bharatiya Nyaya Sanhita), an electronic record which is printed on paper or stored/recorded electronically can be deemed to also fall within the definition of a document. This means that it has legal effect, validity, and enforceability equivalent to other documents when admissible as evidence under certain conditions detailed in Section 63.
+
+Tokens: 1102 in, 91 out, 1193 total
+
+Ask: 
+Answer:
+
+A certificate that includes particulars required by Section 65.1(a) in Schedule I, which states matters such as identifying the document containing the statement being admitted for admission and describing how the electronic record was produced; it must also contain details about any device involved (Section 65.2), deal with relevant matter conditions mentioned in clauses (a)-(e) of sub-section (3), be signed by a person responsible or an expert, as per Section 64., and under specific circumstances like the adverse party's admission to loss of document or when the signatory is unreachable. For documents requiring attestation, one must prove that such requirements have been fulfilled if there was at least one living witness capable of giving evidence (Section 67.).
+
+Tokens: 1172 in, 168 out, 1340 total
+
+Ask: 
+Answer:
+
+In India, there isn't a specific separate statute that outlines different rates of corporate taxes based on sectors like pharmaceuticals. Instead, Corporate Tax is governed by the Income-tax Act, which applies to all entities operating within Indian territory regardless of their sector. As per this act and subsequent amendments up until my knowledge cutoff in 2023:
+
+1) The headline corporate tax rate (or what can be considered as a base tax rate for companies incorporated under the Companies Act, 2013/Section-68 of Indian Code of Corporate Governance which aligns with Section -54): This is determined based on turnover and profit. For fiscal years commencing after April 1st, 2017 up until FY'2023, the tax rate for companies falls at:
+- Less than or equal to INR 5 crores = 25% of income upto a specified limit (exemption). Beyond this threshold, if applicable.
+- More than that and lesser than or equal to up to an additional INR 10 crore from the taxable turnover in any assessment year preceding one assessed under section I - iii = Income between such limits subjected to corporate income tax at a rate of 42%.
+- Beyond that limit, if applicable. This would be treated as Minimum Alternate Tax (MAT). So for the pharmaceutical companies operating in India with turnover exceeding INR 5 crores but not more than an additional INR 10 crore from their taxable income subjected to MAT at a rate of 18.5%.
+- Beyond that, if applicable = Income between such limits is liable for corporate income tax with effect from the commencement date of FY'2023 upto December end in respect wherein any exemption benefit under section -76 to be computed on a slab basis i.e.,
+    1% on profits up to INR 5 lakhs, (INR 4 Lakhs) + 15 % of the excess over this limit but not more than an additional INR 20 crore from taxable income subjected to corporate income tax at a rate of 25%.
+    3% on profits exceeding up to or equal to (INR 5 Crores) +(increase in slab rates as specified above under MAT). In addition, the effective tax liability would be calculated taking into account other deductions like depreciation expenses and dividend distribution.
+   This is subjected to change based on subsequent laws or amendments made after my knowledge cutoff date of 2023-04 which may adjust these rates further as per the government's fiscal policies for promoting growth in specific sectors like pharmaceuticals, so companies are advised to consult a local tax expert.
+   
+It should also be noted that from FY '2015 onwards till now various deductions have been permitted which can effectively reduce the overall corporate income or profits liable for income-tax. Some of these include: 80G trusts, Section -44ADA tax benefit etc., so actual rate may be considerably lesser than above mentioned rates when considering net effective rate payable on gross profit after such deductions are allowed and claimed by the corporate entities or individuals as per their eligibility.
+
+Tokens: 1269 in, 766 out, 2035 total
+
+Ask: 
+Answer:
+
+In India, as of my knowledge cutoff date in early 2023, there isn't a specific Goods and Services Tax (GST) slab solely dedicated to restaurant food. However, various components within the meal experience may be taxed under different GST rates depending on their classification:
+
+1. Pre-packaged items like cut fruits or pre-assembled sandwiches fall under 5% of the CGST and SGCT combined rate if they are consumed outside India (for non-residents). For residents, these would be taxed at a single integrated GST slab which is yet to be decided.
+2. Takeaways or packaged food items like pasta or pizzas may attract the 5% CGST and SGCT rate if consumed outside India (for non-residents). Residents will pay under the same combined rates once announced by GST Council, which has not been finalized as of my last update.
+3. Different categories like restaurant services for dining in or delivery are taxable at 18% on top if they qualify within these specified slabs (5%, 12%, and so forth), but this is subject to change based on the GST Council's decisions, which may vary across different locations.
+4. Alcoholic beverages served in restaurants have a uniform rate of 28% under both CGST and SGCT as they are outside the purview of goods taxation but within services for value-added activities like preparation or serving with food, which come into play herein (excluding liquor meant only for consumption inside premises).
+5. Certain entertainment components provided by restaurants such as live music may attract an additional 9% Entertainment Tax in some states where this tax still applies and is not subsumed under GST since the entry of GST into effect on July 1, 2017 (though it's scheduled to be abolished with other forms).
+6. Non-alcoholic drinks served at restaurants fall typically within the existing service tax framework as they do not qualify for input tax credit and are thus included in GSTRAT rate of 18% under services, though specific rates might vary by location due to differing state decisions on such items.
+7. Certain food or beverages may attract different tax slabs depending upon their classification like packaged snacks, ready-to-eat meals fall into the "fasteners and accessories" category (18%), while cut fruits come under pre-packaged goods which currently are at 5%, but this might also be subject to change.
+8. Special cases such as dining in hotels, canteens of educational institutions or establishments like airports fall into a unique bracket with specific rates that may vary by state and location based on the nature of food served within these premises (e.g., 36% for luxury accommodations).
+9. Additionally, certain states might have special provisions under Section 185G/H or similar exemptions to offer tax relief in specific cases like promotional events that may apply at local discretion and are outside the purview of GST as per this document's context (but could be part of a broader set of rules not covered here).
+
+The actual rates for restaurant food can vary widely, particularly based on whether services or products within your meal come under pre-packaged items taxable at 5% to non-residents outside India; other components like dine in and takeaway might be subjected to a service rate which could fall into the range of 18%, though this has not been officially confirmed as per GST rates for restaurants.
+
+For up-to-date tax slabs, it's best to consult with an expert who specializes in Indian taxation law or directly refer to notifications from India’s Department of Revenue & Internal Resources (DTI&R), which regularly updates the official listings and rates as per amendments made by GST Council.
+
+For more recent changes, I recommend checking latest information on government platforms like https://www.gstin.gov.in/ or consult with a tax expert well-versed in Indian fiscal policies post my last update for the most current scenario and regional differences within India's multi-state GST framework which may affect these rates
+
+Tokens: 1238 in, 951 out, 2189 total
+
+Ask: 
+Answer:
+
+As per my knowledge cutoff date and without access to real-time data or specific legal documents regarding current labor laws which can vary by industry and may also be subjected to change, I cannot provide a definitive answer for the current minimum wage rates in Delhi. Generally, India has established national minimum wages through various Central Acts; however, these are often set at levels below living costs as they pertain specifically to Scheduled Castes (SC) and Scheduled Tribes (ST).
+
+For precise information on legal minimums for different sectors or categories within Delhi, it is recommended to consult the latest government publications from authoritative sources such as India's Ministry of Labour & Employment. As an alternative method, one can also refer directly to official portals like The Wage Board (Delhi) website which provides information about wages and labor rights in that region: [WAGE BOARD DELHI](https://www.wageboarddelhi.gov.in/)
+
+For the most accurate data on minimum wage rates, please refer to these or other credible local resources such as government publications, reputable news sources reporting current economic conditions, NGOs focused on labor rights and social justice issues in India, etc.
+
+Tokens: 1339 in, 262 out, 1601 total
+
+Ask: 
+Answer:
+
+There are 543 seats in the Lok Sabha, which is the lower house of India's bicameral Parliament. Members (MPs) representing these seats are directly elected by citizens based on universal adult suffrage in a multi-party system. The number can change with any alterations to representation formulas or redistricting efforts
+
+Tokens: 1356 in, 72 out, 1428 total
+
+Ask: 
+Answer:
+
+Information not found in provided documents.
+
+Tokens: 1191 in, 8 out, 1199 total
+
+Ask: 

@@ -106,11 +106,34 @@ voice-browser/
 └── prototypes/         # Earlier versions and the first mic, Whisper and browser tests
 ```
 
+## Later versions (results only, code not published)
+
+The code in this folder is version 1. Two later versions were built and measured but are kept private. Their code is available on request.
+
+**Version 2** replaces the fixed 5 second clips with Silero VAD, so it listens continuously and a short pause ends a command, and adds a local LLM planner (`qwen2.5:1.5b` through Ollama) for sentences the rules cannot read. Every step the planner suggests is checked against the allowed actions before it runs. On 21 test commands spoken by a text to speech voice, it executed 18 correctly, against 12 for version 1.
+
+**Version 3** keeps version 2 and replaces stock Whisper with Whisper `small` fine-tuned on my own voice. The training data was 135 short clips, about 8 minutes of audio. 90 were recorded on the laptop microphone in my normal voice, and 45 on a phone in normal, fast, slow, quiet and far away styles. Only the decoder was trained, on a laptop CPU, in 23 minutes.
+
+Measured on 46 of my own spoken sentences that were never used in training.
+
+| | Stock Whisper `base` (versions 1 and 2) | Whisper `small` trained on my voice (version 3) |
+|---|---|---|
+| Words wrong in browser commands | 61.5% | **14.1%** |
+| Words wrong in all sentences | 50.4% | **25.4%** |
+| Words wrong in Indian names and places | 76.5% | **50.6%** |
+| Sentences transcribed exactly right | 9 of 46 | **20 of 46** |
+| Words wrong on a standard synthetic voice (21 clips), to check nothing broke | 2.6% | 1.9% |
+
+Replaying five of those recordings through the full app, all five commands did the right thing, finishing about 1.5 to 2.6 seconds after the app detected the end of speech.
+
+Honest limits. It is trained on one speaker. The test set is small. Indian names are still about half wrong. Whisper `small` keeps a laptop CPU busy for about 1.5 seconds per command.
+
 ## Next steps
 
-1. Stream audio with overlapping chunks instead of fixed clips
-2. Detect end of speech instead of waiting for a timer
-3. Replace the rule based parser with an LLM planner for multi step requests like "find the best laptop under 50000 and open the most reviewed one"
+1. Record on more days and in more conditions (tired, nervous, noisy rooms) so the model holds up when my voice changes
+2. Add many more Indian names and places, which are still the weakest point
+3. Collect voices from other people, tested only on speakers the model never trained on, to make it work beyond one person
+4. Find a lighter model that keeps the accuracy without keeping the CPU busy
 
 ## License
 

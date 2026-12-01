@@ -111,3 +111,7 @@ voice-browser/
 1. Stream audio with overlapping chunks instead of fixed clips
 2. Detect end of speech instead of waiting for a timer
 3. Replace the rule based parser with an LLM planner for multi step requests like "find the best laptop under 50000 and open the most reviewed one"
+
+## License
+
+All rights reserved. You may view and run this code only to evaluate it. Copying, modifying, redistributing or using it in any product needs written permission. See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.

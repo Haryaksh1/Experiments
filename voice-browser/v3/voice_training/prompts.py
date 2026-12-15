@@ -81,7 +81,7 @@ TRAIN = [
     ("names", "search for gol gappe recipe"),
     ("names", "search for virat kohli stats"),
     ("names", "search for jaipur to udaipur distance"),
-    ("names", "search for sarvam ai"),
+    ("names", "search for nagpur oranges"),
     ("names", "search for ooty tea gardens"),
     ("names", "search for haldirams near me"),
     ("names", "search for rishikesh rafting"),

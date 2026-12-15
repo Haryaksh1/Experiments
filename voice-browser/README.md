@@ -2,6 +2,10 @@
 
 Talk to your browser. Speech recognition, intent parsing and browser control, all running on a laptop. No cloud, no API keys, nothing leaves the machine.
 
+[![Watch the 40 second video](demo.png)](demo.mp4)
+
+▶ [Watch the 40 second video](demo.mp4). What it is, how to run it, and how to train it on your own voice.
+
 It comes in three versions. Each one exists because the previous one failed in a specific, measurable way, and the third is a speech model fine tuned on my own voice.
 
 📖 The story of version 1 is on Medium, [Hey Browser, Do This.](https://medium.com/@haryakshbhardwaj/is-speech-recognition-still-the-hard-part-of-a-voice-controlled-browser-82067c75daad)

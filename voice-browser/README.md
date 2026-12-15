@@ -1,139 +1,117 @@
 # Voice Browser
 
-![Voice Browser pipeline, from speech to Whisper to parser to Playwright](cover.png)
+Talk to your browser. Speech recognition, intent parsing and browser control, all running on a laptop. No cloud, no API keys, nothing leaves the machine.
 
-A hands-free browser assistant. You speak, Whisper turns your voice into text on your own machine, a small parser works out what you meant, and Playwright does it in Chromium.
+It comes in three versions. Each one exists because the previous one failed in a specific, measurable way, and the third is a speech model fine tuned on my own voice.
 
-Everything runs locally. No API keys, no cloud speech service, no paid tools.
+📖 The story of version 1 is on Medium, [Hey Browser, Do This.](https://medium.com/@haryakshbhardwaj/is-speech-recognition-still-the-hard-part-of-a-voice-controlled-browser-82067c75daad)
 
-The full write up, covering why fixed audio windows break, the math behind them and how this compares with Thinking Machines Lab's interaction models, is on Medium.
+## The three versions
 
-📖 [Hey Browser, Do This.](https://medium.com/@haryakshbhardwaj/is-speech-recognition-still-the-hard-part-of-a-voice-controlled-browser-82067c75daad)
+| Version | What it adds | Why it exists | Folder |
+|---|---|---|---|
+| **v1** | Whisper `base` speech to text, a rule based command parser and Playwright browser control | The first working version. It proved the pipeline, and showed that listening in fixed 5 second clips cuts sentences in half | [v1](v1/) |
+| **v2** | Silero VAD listens continuously and a short pause ends a command. A small local LLM (Qwen2.5 1.5B through Ollama) plans sentences the rules cannot read, and every step it suggests is checked before it runs | v1 could not follow natural sentences like "find the best laptop under 50000 and open the second result" | [v2](v2/) |
+| **v3** | Whisper `small` fine tuned on my own voice, plus speed fixes (warm up at start, no slow retries) and multi step commands | v2 followed commands well but still misheard my accent, Indian names and site names | [v3](v3/) |
 
-## How it works
+## Results
 
-```
-Your voice
-    ↓
-Microphone clip (5 seconds, 16 kHz)
-    ↓
-Whisper (local speech to text, nudged toward command words)
-    ↓
-Command parser (finds the intent inside a normal sentence)
-    ↓
-Playwright browser agent
-    ↓
-Chromium does the action
-```
+**v1 against v2.** 21 test commands spoken by a text to speech voice, each after a random pause, Whisper `base` for both.
 
-Example
+| | v1 method | v2 |
+|---|---|---|
+| Commands executed correctly | 12 of 21 | **18 of 21** |
 
-```
-"Open new tab and search for white sky"
-    ↓ Whisper
-"Open new tab and search white sky."
-    ↓ Parser
-[ new_tab, search "white sky" ]
-    ↓ Browser
-New tab opens and DuckDuckGo shows the results
-```
+**Stock Whisper against v3.** 46 of my own spoken sentences that were never used in training.
 
-## Setup
-
-```bash
-pip install -r requirements.txt
-playwright install chromium
-```
-
-## Run
-
-```bash
-python assistant.py
-```
-
-| Key | Does |
-|---|---|
-| F8 | Start or stop listening. A beep means it is recording |
-| ESC | Quit |
-
-## What you can say
-
-| Say | Does |
-|---|---|
-| `search for <anything>` | DuckDuckGo search |
-| `open <site>` or `go to <site>` | `open youtube` goes to youtube.com and `open google dot co dot in` goes to google.co.in |
-| `open first result` or `open result 3` or `open the second webpage` | Opens that search result |
-| `click <text>` | Clicks the link or element with that text |
-| `scroll down` or `scroll up` | Scrolls the page |
-| `go back` or `go forward` or `refresh` | Navigation |
-| `new tab` or `close tab` or `close browser` | Tabs and window |
-| `open new tab and search <x>` or `open <site> in a new tab` | Does it in a new tab |
-| `type <text>` or `press enter` | Keyboard input into the focused field |
-
-Commands work inside normal sentences too, so "can you scroll down a bit" works. If a spoken site does not load, it searches for the words instead.
-
-## Tuning
-
-These constants sit at the top of `assistant.py`.
-
-| Constant | What it changes |
-|---|---|
-| `WHISPER_MODEL` | `tiny` is fastest, `base` is the default, `small` is more accurate but slower |
-| `RECORD_SECONDS` | Length of each listening window |
-| `SILENCE_THRESHOLD` | Raise it if background noise triggers commands, lower it if quiet speech is ignored |
-| `WHISPER_HINT` | Words Whisper should expect, which cuts down on mishearings |
-
-## Test
-
-```bash
-python test_parse.py
-```
-
-The parser test includes real sentences from live sessions that used to break, such as "Open browser and search for cats", which once sent the browser to a made-up domain.
-
-## What I learned
-
-Browser automation turned out to be the easy part. Speech interaction was the hard part. The biggest problem was never recognising words. It was knowing when the user had started and finished speaking, and cutting audio into the right pieces. Fixed five second clips cut sentences in half, silent clips made Whisper invent phrases like "Thank you", and a strict parser broke the moment someone spoke naturally.
-
-## Project structure
-
-```
-voice-browser/
-├── README.md
-├── requirements.txt
-├── assistant.py        # The app
-├── test_parse.py       # Parser test with real spoken sentences
-└── prototypes/         # Earlier versions and the first mic, Whisper and browser tests
-```
-
-## Later versions (results only, code not published)
-
-The code in this folder is version 1. Two later versions were built and measured but are kept private. Their code is available on request.
-
-**Version 2** replaces the fixed 5 second clips with Silero VAD, so it listens continuously and a short pause ends a command, and adds a local LLM planner (`qwen2.5:1.5b` through Ollama) for sentences the rules cannot read. Every step the planner suggests is checked against the allowed actions before it runs. On 21 test commands spoken by a text to speech voice, it executed 18 correctly, against 12 for version 1.
-
-**Version 3** keeps version 2 and replaces stock Whisper with Whisper `small` fine-tuned on my own voice. The training data was 135 short clips, about 8 minutes of audio. 90 were recorded on the laptop microphone in my normal voice, and 45 on a phone in normal, fast, slow, quiet and far away styles. Only the decoder was trained, on a laptop CPU, in 23 minutes.
-
-Measured on 46 of my own spoken sentences that were never used in training.
-
-| | Stock Whisper `base` (versions 1 and 2) | Whisper `small` trained on my voice (version 3) |
+| | Stock Whisper `base` (v1, v2) | Whisper `small` trained on my voice (v3) |
 |---|---|---|
 | Words wrong in browser commands | 61.5% | **14.1%** |
 | Words wrong in all sentences | 50.4% | **25.4%** |
 | Words wrong in Indian names and places | 76.5% | **50.6%** |
 | Sentences transcribed exactly right | 9 of 46 | **20 of 46** |
-| Words wrong on a standard synthetic voice (21 clips), to check nothing broke | 2.6% | 1.9% |
+| Words wrong on a standard synthetic voice, to check nothing broke | 2.6% | 1.9% |
 
-Replaying five of those recordings through the full app, all five commands did the right thing, finishing about 1.5 to 2.6 seconds after the app detected the end of speech.
+In the full app, v3 transcribes a command in about 2 seconds on a laptop CPU. The training data was 135 short clips, about 8 minutes of audio. Training took 23 minutes on the CPU. Per sentence results are in [v3/voice_training/results.md](v3/voice_training/results.md).
 
-Honest limits. It is trained on one speaker. The test set is small. Indian names are still about half wrong. Whisper `small` keeps a laptop CPU busy for about 1.5 seconds per command.
+Honest limits. v3 is trained on one speaker and tested on 46 sentences. Indian names are still about half wrong. Whisper `small` keeps a laptop CPU busy for a moment on every command. It controls a browser, not the whole computer.
 
-## Next steps
+## Try it (v2, no training needed)
 
-1. Record on more days and in more conditions (tired, nervous, noisy rooms) so the model holds up when my voice changes
-2. Add many more Indian names and places, which are still the weakest point
-3. Collect voices from other people, tested only on speakers the model never trained on, to make it work beyond one person
-4. Find a lighter model that keeps the accuracy without keeping the CPU busy
+Tested on Windows 11 with Python 3.12.
+
+```bash
+git clone https://github.com/Haryaksh1/Experiments
+cd Experiments/voice-browser/v2
+pip install -r requirements.txt
+playwright install chromium
+python assistant.py
+```
+
+Press **F8** to start listening, then just talk. A short pause ends each command. **ESC** quits.
+
+For free form sentences, install [Ollama](https://ollama.com) and pull the planner model. Without it, the rules still work.
+
+```bash
+ollama pull qwen2.5:1.5b
+```
+
+### What you can say
+
+| Say | Does |
+|---|---|
+| `search for <anything>` | DuckDuckGo search |
+| `open youtube`, `go to github.com` | Opens the site |
+| `open the second result` | Opens that search result |
+| `click on login` | Clicks the matching link or button |
+| `scroll down`, `go to the bottom of the page` | Scrolls |
+| `go back`, `go forward`, `refresh` | Navigation |
+| `find the history of mysore palace and open the first result` | Several steps in one sentence |
+| `open a new tab and search for cricket` | Opens a tab, then searches |
+| `what's the weather in bangalore today`, `can you take me to the bbc website` | Free form, planned by the local LLM |
+
+## Train it on your own voice
+
+About 15 minutes of reading 136 short sentences aloud, then about 25 minutes of training on a laptop CPU. No GPU needed.
+
+```bash
+cd v3/voice_training
+python record.py train1
+python record.py train2
+python record.py test
+python train.py --base small --epochs 6 --lr 1e-5 --batch 4
+python evaluate.py --models small models/whisper-small-me.pt
+cd ..
+python assistant.py
+```
+
+`record.py` shows one sentence at a time, beeps, and saves the clip when you stop talking, so no keys are needed. `test` uses sentences that never appear in training, so the evaluation measures your voice and not memorised sentences. v3 picks up the trained model from `voice_training/models/whisper-small-me.pt`. Without one it uses stock Whisper `small`. v3 also understands "search for X and open the first result" in one sentence.
+
+How the training works. The Whisper encoder stays frozen and its outputs are cached once per clip, for the clean clip and two copies with speed, gain and noise changes. Only the decoder trains, which fits a CPU and about 2 GB of free memory. The best epoch is picked on held out clips, which also catches over training early.
+
+## How it was built
+
+Built on weekends since June 2026.
+
+| When | What |
+|---|---|
+| June 2026 | First prototypes, a microphone test, a Whisper test and two early assistants, kept in [v1/prototypes](v1/prototypes/) |
+| October 2026 | v1, then v2 with continuous listening, the local planner and a benchmark |
+| December 2026 | v3, recording my own voice, fine tuning Whisper and fixing what live testing exposed |
+
+What I learned. Browser automation was the easy part. Hearing was the hard part, first deciding when a sentence starts and ends, then recognising one person's accent and the names they actually say.
+
+## Folder structure
+
+```
+voice-browser/
+├── v1/                     # Whisper base, fixed clips, rule parser, plus the June prototypes
+├── v2/                     # VAD listening, local LLM planner, benchmark.py and its results
+└── v3/                     # The current app
+    └── voice_training/     # record.py, train.py, evaluate.py, review.py and the test results
+```
+
+Recordings and trained models are not included. They are my voice.
 
 ## License
 

@@ -1,46 +1,29 @@
 # Voice Browser
 
-Talk to your browser. Speech recognition, intent parsing and browser control, all running on a laptop. No cloud, no API keys, nothing leaves the machine.
+Talk to your browser and it does what you say. It runs fully on your own laptop. No cloud, no API keys, nothing leaves your machine. And it can learn your voice.
 
 [![Watch the 40 second video](demo.png)](demo.mp4)
 
 ▶ [Watch the 40 second video](demo.mp4). What it is, how to run it, and how to train it on your own voice.
 
-It comes in three versions. Each one exists because the previous one failed in a specific, measurable way, and the third is a speech model fine tuned on my own voice.
-
-📖 The story of version 1 is on Medium, [Hey Browser, Do This.](https://medium.com/@haryakshbhardwaj/is-speech-recognition-still-the-hard-part-of-a-voice-controlled-browser-82067c75daad)
-
-## The three versions
-
-| Version | What it adds | Why it exists | Folder |
-|---|---|---|---|
-| **v1** | Whisper `base` speech to text, a rule based command parser and Playwright browser control | The first working version. It proved the pipeline, and showed that listening in fixed 5 second clips cuts sentences in half | [v1](v1/) |
-| **v2** | Silero VAD listens continuously and a short pause ends a command. A small local LLM (Qwen2.5 1.5B through Ollama) plans sentences the rules cannot read, and every step it suggests is checked before it runs | v1 could not follow natural sentences like "find the best laptop under 50000 and open the second result" | [v2](v2/) |
-| **v3** | Whisper `small` fine tuned on my own voice, plus speed fixes (warm up at start, no slow retries) and multi step commands | v2 followed commands well but still misheard my accent, Indian names and site names | [v3](v3/) |
-
-## Results
-
-**v1 against v2.** 21 test commands spoken by a text to speech voice, each after a random pause, Whisper `base` for both.
-
-| | v1 method | v2 |
+| | What you get | Folder |
 |---|---|---|
-| Commands executed correctly | 12 of 21 | **18 of 21** |
+| **v2** | Works out of the box. Always listening, follows commands and free form sentences with a small local LLM | [v2](v2/) |
+| **v3** | Learns your voice. Record a few minutes of speech, train it on your laptop, and it hears you far better | [v3](v3/) |
 
-**Stock Whisper against v3.** 46 of my own spoken sentences that were never used in training.
+## Trained on my voice
 
-| | Stock Whisper `base` (v1, v2) | Whisper `small` trained on my voice (v3) |
+46 of my own spoken sentences that were never used in training. About 8 minutes of my speech went into the training.
+
+| | Stock Whisper | v3, trained on my voice |
 |---|---|---|
 | Words wrong in browser commands | 61.5% | **14.1%** |
 | Words wrong in all sentences | 50.4% | **25.4%** |
-| Words wrong in Indian names and places | 76.5% | **50.6%** |
 | Sentences transcribed exactly right | 9 of 46 | **20 of 46** |
-| Words wrong on a standard synthetic voice, to check nothing broke | 2.6% | 1.9% |
 
-In the full app, v3 transcribes a command in about 2 seconds on a laptop CPU. The training data was 135 short clips, about 8 minutes of audio. Training took 23 minutes on the CPU. Per sentence results are in [v3/voice_training/results.md](v3/voice_training/results.md).
+Per sentence results are in [v3/voice_training/results.md](v3/voice_training/results.md).
 
-Honest limits. v3 is trained on one speaker and tested on 46 sentences. Indian names are still about half wrong. Whisper `small` keeps a laptop CPU busy for a moment on every command. It controls a browser, not the whole computer.
-
-## Try it (v2, no training needed)
+## Try it (v2)
 
 Tested on Windows 11 with Python 3.12.
 
@@ -70,13 +53,13 @@ ollama pull qwen2.5:1.5b
 | `click on login` | Clicks the matching link or button |
 | `scroll down`, `go to the bottom of the page` | Scrolls |
 | `go back`, `go forward`, `refresh` | Navigation |
-| `find the history of mysore palace and open the first result` | Several steps in one sentence |
 | `open a new tab and search for cricket` | Opens a tab, then searches |
 | `what's the weather in bangalore today`, `can you take me to the bbc website` | Free form, planned by the local LLM |
+| `find the history of mysore palace and open the first result` | Several steps in one sentence (v3) |
 
-## Train it on your own voice
+## Train it on your own voice (v3)
 
-About 15 minutes of reading 136 short sentences aloud, then about 25 minutes of training on a laptop CPU. No GPU needed.
+Read 136 short sentences aloud, about 15 minutes, then train for about 25 minutes. An ordinary laptop is enough, no GPU needed.
 
 ```bash
 cd v3/voice_training
@@ -89,29 +72,31 @@ cd ..
 python assistant.py
 ```
 
-`record.py` shows one sentence at a time, beeps, and saves the clip when you stop talking, so no keys are needed. `test` uses sentences that never appear in training, so the evaluation measures your voice and not memorised sentences. v3 picks up the trained model from `voice_training/models/whisper-small-me.pt`. Without one it uses stock Whisper `small`. v3 also understands "search for X and open the first result" in one sentence.
+`record.py` shows one sentence at a time, beeps, and saves the clip when you stop talking, so no keys are needed. `test` uses sentences that never appear in training, so `evaluate.py` measures your voice and not memorised sentences. v3 picks up the trained model from `voice_training/models/whisper-small-me.pt`, and uses stock Whisper `small` until you have one.
 
-How the training works. The Whisper encoder stays frozen and its outputs are cached once per clip, for the clean clip and two copies with speed, gain and noise changes. Only the decoder trains, which fits a CPU and about 2 GB of free memory. The best epoch is picked on held out clips, which also catches over training early.
+How the training works. The Whisper encoder stays frozen and its outputs are cached once per clip, for the clean clip and two copies with speed, gain and noise changes. Only the decoder trains, so it fits in about 2 GB of free memory. The best epoch is picked on held out clips, which also stops over training early.
 
-## How it was built
+## Journey
 
-Built on weekends since June 2026.
+Voice Browser started as a personal weekend project in June 2026. The first version is written up on Medium, [Hey Browser, Do This.](https://medium.com/@haryakshbhardwaj/is-speech-recognition-still-the-hard-part-of-a-voice-controlled-browser-82067c75daad)
 
 | When | What |
 |---|---|
 | June 2026 | First prototypes, a microphone test, a Whisper test and two early assistants, kept in [v1/prototypes](v1/prototypes/) |
-| October 2026 | v1, then v2 with continuous listening, the local planner and a benchmark |
-| December 2026 | v3, recording my own voice, fine tuning Whisper and fixing what live testing exposed |
+| October 2026 | **v1**, Whisper `base`, a rule based parser and Playwright. It proved the idea, but listening in fixed 5 second clips cut sentences in half. Then **v2**, with Silero VAD listening continuously and a local LLM (Qwen2.5 1.5B) for sentences the rules cannot read |
+| December 2026 | **v3**, Whisper `small` fine tuned on my own voice, plus speed fixes and multi step commands |
 
-What I learned. Browser automation was the easy part. Hearing was the hard part, first deciding when a sentence starts and ends, then recognising one person's accent and the names they actually say.
+v1 against v2, on 21 test commands spoken by a text to speech voice after random pauses. v1's method executed 12 correctly, v2 executed 18.
+
+What I learned. Browser automation was the easy part. Hearing was the hard part, first deciding when a sentence starts and ends, then recognising one person's accent and the names they actually say. Indian names are still the hardest, about half of those words are wrong even after training, and that is the next thing to fix.
 
 ## Folder structure
 
 ```
 voice-browser/
-├── v1/                     # Whisper base, fixed clips, rule parser, plus the June prototypes
-├── v2/                     # VAD listening, local LLM planner, benchmark.py and its results
-└── v3/                     # The current app
+├── v1/                     # The first version, plus the June prototypes
+├── v2/                     # Works out of the box, benchmark.py and its results
+└── v3/                     # Learns your voice
     └── voice_training/     # record.py, train.py, evaluate.py, review.py and the test results
 ```
 

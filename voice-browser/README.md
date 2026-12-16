@@ -1,6 +1,10 @@
 # Voice Browser
 
-Talk to your browser and it does what you say. It runs fully on your own laptop. No cloud, no API keys, nothing leaves your machine. And it can learn your voice.
+Just say it. Your browser does it. Search, open, scroll and click without touching your device. It runs fully on your own computer, so your voice never leaves it. And it can learn your voice.
+
+## ⬇ [Download VoiceBrowser 4 for Windows](https://github.com/Haryaksh1/Experiments/releases/download/voice-browser-v4/VoiceBrowser-Setup.exe)
+
+Download it, double click it, and press **Start talking**. No setup, no code. This download is version 4.
 
 [![Watch the 40 second video](demo.png)](demo.mp4)
 
@@ -8,6 +12,7 @@ Talk to your browser and it does what you say. It runs fully on your own laptop.
 
 | | What you get | Folder |
 |---|---|---|
+| **v4** | The app. One installer, a simple window, and customizing to your voice takes about 3 minutes inside the app | [v4](v4/) |
 | **v2** | Works out of the box. Always listening, follows commands and free form sentences with a small local LLM | [v2](v2/) |
 | **v3** | Learns your voice. Record a few minutes of speech, train it on your laptop, and it hears you far better | [v3](v3/) |
 
@@ -23,7 +28,17 @@ Talk to your browser and it does what you say. It runs fully on your own laptop.
 
 Per sentence results are in [v3/voice_training/results.md](v3/voice_training/results.md).
 
-## Try it (v2)
+## Install the app (v4)
+
+1. [Download VoiceBrowser-Setup.exe](https://github.com/Haryaksh1/Experiments/releases/download/voice-browser-v4/VoiceBrowser-Setup.exe) and double click it. It installs for your user only, so it needs no admin rights.
+2. Windows may say it protected your PC, because the app is new and not yet signed. Click **More info**, then **Run anyway**.
+3. Press **Start talking**. The first start downloads the speech model once, about 500 MB, so stay online for it.
+4. Say what you want. **F8** pauses and resumes listening from anywhere.
+5. To make it yours, press **Customize to my voice** and read 30 short lines out loud. It tunes itself for a few minutes, then starts with your voice.
+
+It runs on Windows 10 and 11 and uses Microsoft Edge, which every Windows PC has. To build the installer yourself, see [v4/app/build.py](v4/app/build.py).
+
+## Try it from code (v2)
 
 Tested on Windows 11 with Python 3.12.
 
@@ -47,7 +62,7 @@ ollama pull qwen2.5:1.5b
 
 | Say | Does |
 |---|---|
-| `search for <anything>` | DuckDuckGo search |
+| `search for <anything>` | Bing search in v4, DuckDuckGo in v2 and v3 |
 | `open youtube`, `go to github.com` | Opens the site |
 | `open the second result` | Opens that search result |
 | `click on login` | Clicks the matching link or button |
@@ -85,6 +100,7 @@ Voice Browser started as a personal weekend project in June 2026. The first vers
 | June 2026 | First prototypes, a microphone test, a Whisper test and two early assistants, kept in [v1/prototypes](v1/prototypes/) |
 | October 2026 | **v1**, Whisper `base`, a rule based parser and Playwright. It proved the idea, but listening in fixed 5 second clips cut sentences in half. Then **v2**, with Silero VAD listening continuously and a local LLM (Qwen2.5 1.5B) for sentences the rules cannot read |
 | December 2026 | **v3**, Whisper `small` fine tuned on my own voice, plus speed fixes and multi step commands |
+| December 2026 | **v4**, a Windows app with one installer. Customizing takes 30 lines inside the app, speech runs 8 bit on a faster engine that needs about a third of the memory, and search uses Bing |
 
 v1 against v2, on 21 test commands spoken by a text to speech voice after random pauses. v1's method executed 12 correctly, v2 executed 18.
 
@@ -96,12 +112,15 @@ What I learned. Browser automation was the easy part. Hearing was the hard part,
 voice-browser/
 ├── v1/                     # The first version, plus the June prototypes
 ├── v2/                     # Works out of the box, benchmark.py and its results
-└── v3/                     # Learns your voice
-    └── voice_training/     # record.py, train.py, evaluate.py, review.py and the test results
+├── v3/                     # Learns your voice
+│   └── voice_training/     # record.py, train.py, evaluate.py, review.py and the test results
+└── v4/                     # The Windows app, the same engine with a window and an installer
+    ├── app/                # app.py, ui.html, build.py and installer.iss
+    └── voice_training/     # record.py and train.py, as the app uses them
 ```
 
 Recordings and trained models are not included. They are my voice.
 
 ## License
 
-All rights reserved. You may view and run this code only to evaluate it. Copying, modifying, redistributing or using it in any product needs written permission. See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.
+All rights reserved, for every version including v4. You may view the code and use the app on your own computer for your own personal use. Copying, modifying, building something new from it, redistributing it or using it in any product needs written permission, even if you credit me. If you want to use it in any other way, contact me through [GitHub](https://github.com/Haryaksh1). See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.

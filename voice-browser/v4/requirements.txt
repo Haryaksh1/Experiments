@@ -1,0 +1,8 @@
+faster-whisper
+openai-whisper
+silero-vad
+sounddevice
+numpy
+keyboard
+playwright
+pywebview

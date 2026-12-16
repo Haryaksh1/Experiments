@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VoiceBrowser</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#262a33; --text:#eef0f4; --dim:#9aa1ad; --accent:#5b8cff; --good:#3ecf8e; --warn:#ffb547; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); height:100vh;
+         display:flex; align-items:center; justify-content:center; user-select:none; }
+  .screen { display:none; width:100%; max-width:440px; padding:32px; text-align:center; }
+  .screen.on { display:block; }
+  h1 { font-size:30px; font-weight:700; letter-spacing:-0.5px; }
+  h2 { font-size:22px; font-weight:600; margin-bottom:10px; }
+  p { color:var(--dim); line-height:1.5; font-size:15px; }
+  .tag { margin:8px 0 32px; }
+  .card { display:block; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px;
+          padding:20px 22px; margin-bottom:14px; cursor:pointer; color:var(--text); font:inherit; transition:border-color .15s, transform .15s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-1px); }
+  .card b { font-size:18px; display:block; margin-bottom:4px; }
+  .card span { color:var(--dim); font-size:14px; }
+  .badge { float:right; font-size:12px; color:var(--good); border:1px solid var(--good); border-radius:20px; padding:2px 10px; }
+  .btn { background:var(--accent); color:white; border:0; border-radius:10px; padding:12px 26px; font:600 15px "Segoe UI",sans-serif; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--dim); border:1px solid var(--line); }
+  .btn + .btn { margin-left:8px; }
+  .link { background:none; border:0; color:var(--dim); text-decoration:underline; cursor:pointer; font:inherit; font-size:13px; margin-top:10px; }
+  .row { margin-top:28px; }
+  .bar { height:6px; background:var(--line); border-radius:6px; overflow:hidden; margin:14px 0 8px; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .sentence { font-size:26px; font-weight:600; line-height:1.35; min-height:110px; display:flex; align-items:center; justify-content:center; margin:26px 0 18px; }
+  .orb { width:120px; height:120px; border-radius:50%; margin:10px auto 24px; background:var(--card); border:2px solid var(--line);
+         display:flex; align-items:center; justify-content:center; transition:all .2s; }
+  .orb svg { width:44px; height:44px; fill:var(--dim); }
+  .orb.live { border-color:var(--accent); box-shadow:0 0 0 0 rgba(91,140,255,.5); animation:pulse 1.6s infinite; }
+  .orb.live svg { fill:var(--accent); }
+  .orb.busy { border-color:var(--warn); }
+  .orb.busy svg { fill:var(--warn); }
+  @keyframes pulse { 70% { box-shadow:0 0 0 22px rgba(91,140,255,0); } 100% { box-shadow:0 0 0 0 rgba(91,140,255,0); } }
+  .state { font-size:20px; font-weight:600; }
+  .heard { margin-top:22px; height:48px; font-size:17px; color:var(--text); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .did { min-height:22px; color:var(--good); font-size:14px; }
+  .did.err { color:var(--warn); }
+  .hint { font-size:13px; color:var(--dim); margin-top:14px; }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:12px; }
+</style>
+</head>
+<body>
+
+<!-- Home -->
+<div class="screen on" id="home">
+  <h1>VoiceBrowser</h1>
+  <p class="tag">Just say it. Your browser does it.<br>Search, open, scroll and click without touching your device.</p>
+  <button class="card" onclick="startGeneral()">
+    <b>Start talking</b><span>Hands free browsing, right now.</span>
+  </button>
+  <button class="card" onclick="startMine()">
+    <b>Customize to my voice <em class="badge" id="readyBadge" style="display:none;font-style:normal">Customized</em></b>
+    <span id="mineSub">Talk for 3 minutes and it learns your accent.</span>
+  </button>
+  <button class="link" id="retrainLink" style="display:none" onclick="retrain()">Customize again</button>
+  <p class="did err" id="homeMsg" style="margin-top:14px"></p>
+</div>
+
+<!-- Training intro -->
+<div class="screen" id="intro">
+  <h2>Customize to your voice</h2>
+  <p>Say <b id="introTotal">30</b> short lines out loud. About 3 minutes.</p>
+  <p style="margin-top:12px">A line appears, you hear a beep, you say it. It moves on by itself.</p>
+  <p style="margin-top:12px">Your voice stays on your device. Nothing is uploaded.</p>
+  <div class="row">
+    <button class="btn ghost" onclick="show('home')">Back</button>
+    <button class="btn" id="beginBtn" onclick="beginRecording()">Let's go</button>
+  </div>
+</div>
+
+<!-- Recording -->
+<div class="screen" id="recording">
+  <p id="recCount">Getting ready...</p>
+  <div class="bar"><i id="recBar"></i></div>
+  <div class="sentence" id="sentence"></div>
+  <div class="orb" id="recOrb"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></div>
+  <p class="state" id="recState">Say it after the beep</p>
+  <div class="row"><button class="btn ghost" onclick="pauseRecording()">Pause</button></div>
+</div>
+
+<!-- Training -->
+<div class="screen" id="training">
+  <h2>Customizing to your voice</h2>
+  <p id="trainStage">Getting started...</p>
+  <div class="bar"><i id="trainBar"></i></div>
+  <p id="trainEta">&nbsp;</p>
+  <p class="hint">Take a break. It starts by itself when ready.</p>
+</div>
+
+<!-- Running -->
+<div class="screen" id="running">
+  <div class="orb busy" id="orb"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></div>
+  <p class="state" id="runState">Starting...</p>
+  <p id="runSub">Getting ready. The very first time takes a few minutes.</p>
+  <p class="heard" id="heard"></p>
+  <p class="did" id="did"></p>
+  <div class="row">
+    <button class="btn" id="toggleBtn" onclick="toggle()" disabled>Pause</button>
+    <button class="btn ghost" onclick="stopRunning()">Stop</button>
+  </div>
+  <p class="hint">Try "search for cricket score" or "open YouTube". Press <kbd>F8</kbd> anytime to pause.</p>
+</div>
+
+<script>
+const api = () => window.pywebview.api;
+const $ = id => document.getElementById(id);
+let screen = "home", trainStart = 0, listeningOn = true;
+
+function show(name) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === name));
+  screen = name;
+}
+
+async function refreshHome() {
+  const s = await api().status();
+  $("readyBadge").style.display = s.trained ? "inline" : "none";
+  $("retrainLink").style.display = s.trained ? "inline" : "none";
+  $("mineSub").textContent = s.trained ? "Tuned to your voice and accent."
+    : s.recorded >= s.total ? "Your lines are recorded. Tap to finish."
+    : s.recorded ? `Pick up where you left off. ${s.recorded} of ${s.total} done.`
+    : "Talk for 3 minutes and it learns your accent.";
+  $("introTotal").textContent = s.total;
+  $("beginBtn").textContent = s.recorded >= s.total ? "Finish customizing" : s.recorded ? `Continue (${s.recorded} of ${s.total} done)` : "Let's go";
+  return s;
+}
+
+function running() {
+  show("running");
+  $("orb").className = "orb busy"; $("runState").textContent = "Starting...";
+  $("heard").textContent = ""; $("did").textContent = ""; $("toggleBtn").disabled = true;
+}
+function startGeneral() { running(); api().start(false); }
+async function startMine() {
+  const s = await refreshHome();
+  if (s.trained) { running(); api().start(true); } else show("intro");
+}
+async function retrain() { await api().retrain(); await refreshHome(); show("intro"); }
+function beginRecording() { show("recording"); $("recState").textContent = "Getting ready..."; api().record(); }
+function pauseRecording() { $("recState").textContent = "Pausing..."; api().pause_recording(); }
+async function toggle() { await api().toggle(); }
+function stopRunning() { api().stop(); refreshHome(); show("home"); }
+
+function setListening(on) {
+  listeningOn = on;
+  $("orb").className = on ? "orb live" : "orb";
+  $("runState").textContent = on ? "Listening" : "Paused";
+  $("toggleBtn").textContent = on ? "Pause" : "Listen";
+}
+
+function onEvent(e) {
+  switch (e.event) {
+    // assistant
+    case "status":
+      if (screen === "running" && e.text !== "Ready" && e.text !== "Stopped") $("runSub").textContent = e.text;
+      if (e.text === "Ready") { $("runSub").textContent = "Just say what you want."; $("toggleBtn").disabled = false; }
+      break;
+    case "listening":
+      if (screen === "running") { setListening(e.on); $("toggleBtn").disabled = false; $("runSub").textContent = "Just say what you want."; }
+      else { $("recOrb").className = "orb live"; $("recState").textContent = "Listening"; }
+      break;
+    case "thinking": $("orb").className = "orb busy"; $("runState").textContent = "Working on it"; break;
+    case "heard": $("heard").textContent = "“" + e.heard + "”"; break;
+    case "did": $("did").className = "did"; $("did").textContent = e.text; break;
+    case "error":
+      if (screen === "running") { $("did").className = "did err"; $("did").textContent = e.text; }
+      else $("homeMsg").textContent = e.text;
+      break;
+    case "done": setListening(listeningOn); break;
+    case "stopped": refreshHome(); show("home"); break;
+    // recording
+    case "sentence":
+      $("recCount").textContent = `${e.index + 1} of ${e.total}`;
+      $("sentence").textContent = e.sentence;
+      $("recOrb").className = "orb"; $("recState").textContent = "Say it after the beep";
+      break;
+    case "retry":
+      $("recOrb").className = "orb busy";
+      $("recState").textContent = e.reason === "silence" ? "Didn't catch that. Same one again." : "Let's try that one again.";
+      break;
+    case "saved": $("recBar").style.width = (100 * e.done / e.total) + "%"; $("recOrb").className = "orb"; $("recState").textContent = "Got it"; break;
+    case "paused": refreshHome().then(() => show("intro")); break;
+    // training
+    case "training": show("training"); trainStart = Date.now(); break;
+    case "progress": {
+      // encoding the clips is roughly the first 40% of the time, the epochs the rest
+      const f = e.stage === "encode" ? 0.4 * e.done / e.total : 0.4 + 0.6 * e.epoch / e.epochs;
+      $("trainBar").style.width = (100 * f) + "%";
+      $("trainStage").textContent = e.stage === "encode" ? "Getting to know your voice" : `Fine tuning, step ${e.epoch} of ${e.epochs}`;
+      if (f > 0.03) { const min = Math.ceil((Date.now() - trainStart) * (1 - f) / f / 60000); $("trainEta").textContent = `About ${min} minute${min > 1 ? "s" : ""} left`; }
+      break;
+    }
+    case "trained": refreshHome(); running(); api().start(true); break;
+    case "train_failed":
+      refreshHome(); show("home");
+      $("homeMsg").textContent = "Couldn't customize this time. Try again somewhere quieter, or just start talking.";
+      break;
+  }
+}
+
+window.addEventListener("pywebviewready", refreshHome);
+</script>
+</body>
+</html>

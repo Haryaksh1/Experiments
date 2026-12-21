@@ -68,7 +68,9 @@ jobs:
           path: voice-browser/v4/release/VoiceBrowser-mac-beta.dmg
 
   mac-safari:
-    # Drives the real Safari on the Mac runner. Kept separate so a runner permission problem never blocks the release
+    # Drives the real Safari. macOS asks a person to allow control of Safari, which a hosted runner can't do,
+    # so this only runs when started by hand (on a Mac runner where that permission is granted)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

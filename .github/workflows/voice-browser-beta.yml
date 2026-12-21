@@ -67,6 +67,43 @@ jobs:
           name: mac
           path: voice-browser/v4/release/VoiceBrowser-mac-beta.dmg
 
+  mac-safari:
+    # Drives the real Safari on the Mac runner. Kept separate so a runner permission problem never blocks the release
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Allow page scripts from Apple Events in Safari
+        run: |
+          defaults write com.apple.Safari IncludeDevelopMenu -bool true || true
+          defaults write com.apple.Safari AllowJavaScriptFromAppleEvents -bool true || true
+          defaults write ~/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari AllowJavaScriptFromAppleEvents -bool true || true
+      - name: Drive Safari with spoken style commands
+        working-directory: voice-browser/v4
+        run: |
+          python - <<'PY'
+          import time
+          import assistant as A
+          b = A.SafariBrowser(print)
+          url = lambda: b._osa(['tell application "Safari" to return URL of current tab of front window'])
+          b.run("search", "cute cats")
+          print("After search:", url())
+          assert "bing.com/search" in url() and "cute" in url(), url()
+          b.run("open", "https://en.wikipedia.org/wiki/Cat")
+          print("After open:", url())
+          assert "wikipedia.org" in url(), url()
+          b.run("scroll", "down"); time.sleep(1)
+          y = b._js("String(Math.round(scrollY))")
+          print("Scrolled to", y)
+          assert int(y) > 0, y
+          b.run("back", None)
+          print("After back:", url())
+          assert "bing.com" in url(), url()
+          print("Safari mode works")
+          PY
+
   android:
     runs-on: ubuntu-latest
     steps:

@@ -389,6 +389,156 @@ class Browser:
             self.browser.close()
 
 
+# Page scripts the Safari mode runs, the same behaviour as the Android app
+SAFARI_TYPE = """(text => { let e = document.activeElement;
+  if (!e || !e.matches('input, textarea, [contenteditable=true]')) e = [...document.querySelectorAll('input[type=text], input[type=search], input:not([type]), textarea')].find(x => x.offsetParent);
+  if (!e) return false; e.focus();
+  if (e.isContentEditable) e.innerText += text; else { const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set; set.call(e, (e.value || '') + text); }
+  e.dispatchEvent(new Event('input', { bubbles: true })); return true; })"""
+SAFARI_ENTER = """(() => { const e = document.activeElement;
+  if (e && e.form) { e.form.requestSubmit ? e.form.requestSubmit() : e.form.submit(); return true; }
+  if (e) ['keydown', 'keyup'].forEach(t => e.dispatchEvent(new KeyboardEvent(t, { key: 'Enter', keyCode: 13, bubbles: true }))); return false; })()"""
+SAFARI_SETUP = ("To click, type and pick results, Safari needs one setting. In Safari open Settings, then Advanced, "
+                "tick Show features for web developers, then in the Developer tab tick Allow JavaScript from Apple Events.")
+
+
+class SafariBrowser:
+    """On a Mac, drives the person's own Safari through AppleScript, so their logins and bookmarks are there.
+    Opening pages works straight away. Clicking, typing and picking results run small page scripts, which Safari
+    only allows after the person ticks Allow JavaScript from Apple Events once (SAFARI_SETUP)."""
+
+    def __init__(self, emit=print_event):
+        self.emit = emit
+
+    @staticmethod
+    def _osa(lines, *args):
+        import subprocess
+        cmd = ["osascript"]
+        for line in lines:
+            cmd += ["-e", line]
+        done = subprocess.run(cmd + list(args), capture_output=True, text=True, timeout=30)
+        if done.returncode:
+            raise RuntimeError(done.stderr.strip())
+        return done.stdout.strip()
+
+    def ensure(self):
+        self._osa(['tell application "Safari"', "activate",
+                   "if (count of windows) = 0 then make new document", "end tell"])
+
+    def _go(self, url):
+        self.ensure()
+        self._osa(["on run argv", 'tell application "Safari" to set URL of current tab of front window to (item 1 of argv)',
+                   "end run"], url)
+        self._wait_loaded()
+
+    def _js(self, code):
+        try:
+            return self._osa(["on run argv", 'tell application "Safari" to do JavaScript (item 1 of argv) in current tab of front window',
+                              "end run"], code)
+        except RuntimeError as e:
+            if "Apple Events" in str(e):
+                raise RuntimeError(SAFARI_SETUP) from None
+            raise
+
+    def _wait_loaded(self, seconds=15):
+        time.sleep(0.8)  # let the new page start loading before asking whether it is done
+        end = time.time() + seconds
+        while time.time() < end:
+            try:
+                if self._js("document.readyState") == "complete":
+                    return
+            except RuntimeError:
+                time.sleep(2)  # page scripts are off, so just give the page a moment
+                return
+            time.sleep(0.3)
+
+    def bot_check(self):
+        try:
+            if self._js("/verify you are human|solve the challenge|captcha/i.test(document.body.innerText)") == "true":
+                return "Bing wants a quick human check. Solve it in Safari, then say the command again."
+        except RuntimeError:
+            pass
+
+    def run(self, action, arg):
+        try:
+            self._run(action, arg)
+        except RuntimeError as e:
+            self.emit("error", str(e))
+
+    def _run(self, action, arg):
+        if action == "search":
+            self._go(f"https://www.bing.com/search?q={quote_plus(arg)}")
+            self.emit("did", f"Searching: {arg}")
+        elif action == "open":
+            self._go(arg)
+            self.emit("did", f"Opened {arg}")
+        elif action == "result":
+            href = ""
+            for _ in range(20):  # results render after the page loads
+                href = self._js(f"(a => a.length >= {int(arg)} ? a[{int(arg) - 1}].href : String(a.length))"
+                                "(document.querySelectorAll('#b_results > li.b_algo h2 a'))")
+                if href.startswith("http"):
+                    break
+                time.sleep(0.25)
+            if not href.startswith("http"):
+                self.emit("error", self.bot_check() or f"Only {href or 0} results on this page.")
+                return
+            self._go(bing_target(href))
+            self.emit("did", f"Opened result {arg}")
+        elif action == "click":
+            wanted = re.sub(r"^(?:the|a)\s+|\s+(?:link|button)$", "", arg.strip(), flags=re.I)
+            want = re.sub(r"[^a-z0-9]", "", wanted.lower())
+            index = self._js(f"(() => {{ const els = [...document.querySelectorAll({json.dumps(CLICKABLE)})];"
+                             f" const i = ({PICK_CLICKABLE})(els, {json.dumps(want)}); if (i >= 0) els[i].click(); return i; }})()")
+            if index in ("", "-1"):
+                self.emit("error", self.bot_check() or f"Nothing on the page matches '{wanted}'.")
+                return
+            self.emit("did", f"Clicked '{wanted}'")
+        elif action == "scroll":
+            self._js({"top": "scrollTo(0, 0)", "bottom": "scrollTo(0, document.body.scrollHeight)",
+                      "up": f"scrollBy(0, -{SCROLL_PIXELS})"}.get(arg, f"scrollBy(0, {SCROLL_PIXELS})"))
+            self.emit("did", f"Scrolled {arg}")
+        elif action in ("back", "forward", "refresh"):
+            self._js({"back": "history.back()", "forward": "history.forward()", "refresh": "location.reload()"}[action])
+            self._wait_loaded()
+            self.emit("did", {"back": "Went back", "forward": "Went forward", "refresh": "Refreshed"}[action])
+        elif action == "new_tab":
+            self.ensure()
+            self._osa(['tell application "Safari" to tell front window to set current tab to (make new tab)'])
+            self.emit("did", "Opened new tab")
+        elif action == "close_tab":
+            self._osa(['tell application "Safari" to if (count of windows) > 0 then close current tab of front window'])
+            self.emit("did", "Closed tab")
+        elif action == "close_browser":
+            self._osa(['tell application "Safari" to if (count of windows) > 0 then close front window'])
+            self.emit("did", "Closed the Safari window")
+        elif action == "type":
+            self._js(f"({SAFARI_TYPE})({json.dumps(arg)})")
+            self.emit("did", f"Typed: {arg}")
+        elif action == "enter":
+            self._js(SAFARI_ENTER)
+            self._wait_loaded()
+            self.emit("did", "Pressed Enter")
+
+    def close(self):
+        pass  # it is the person's own Safari, so it stays open when VoiceBrowser stops
+
+
+def make_browser(emit=print_event):
+    """Safari on a Mac, so the person's own browser is used. Elsewhere, or if Safari can't be controlled,
+    Edge or Chrome through Playwright as before. Set VOICEBROWSER_BROWSER=chrome on a Mac to skip Safari."""
+    if sys.platform == "darwin" and os.environ.get("VOICEBROWSER_BROWSER", "safari").lower() == "safari":
+        safari = SafariBrowser(emit)
+        try:
+            safari.ensure()
+            return safari, None
+        except Exception as e:
+            emit("status", f"Couldn't use Safari ({e}). Using Chrome or Edge instead.")
+    from playwright.sync_api import sync_playwright
+    pw = sync_playwright().start()
+    return Browser(pw, emit), pw
+
+
 def beep():
     try:
         import winsound
@@ -449,8 +599,7 @@ def run_assistant(state, emit=print_event, model=WHISPER_MODEL):
         if state["on"]:
             frames.put(indata[:, 0].copy())
 
-    pw = sync_playwright().start()
-    browser = Browser(pw, emit)
+    browser, pw = make_browser(emit)
     browser.ensure()  # open the browser now so the first command doesn't wait for it
     emit("status", "Ready")
     stream = sd.InputStream(samplerate=SAMPLE_RATE, channels=1, dtype="float32",
@@ -500,7 +649,8 @@ def run_assistant(state, emit=print_event, model=WHISPER_MODEL):
     finally:
         stream.stop()
         browser.close()
-        pw.stop()
+        if pw:
+            pw.stop()
         emit("status", "Stopped")
 
 

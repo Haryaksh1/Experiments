@@ -37,6 +37,8 @@ with open(info, "rb") as f:
     plist = plistlib.load(f)
 # macOS only lets an app use the microphone if it says why
 plist["NSMicrophoneUsageDescription"] = "VoiceBrowser listens for your spoken commands. Your voice stays on this Mac."
+# and why it wants to drive Safari, which macOS asks the person to allow once
+plist["NSAppleEventsUsageDescription"] = "VoiceBrowser opens, searches, scrolls and clicks in Safari when you ask it to."
 plist["CFBundleDisplayName"] = "VoiceBrowser"
 plist["CFBundleShortVersionString"] = "4.0"
 with open(info, "wb") as f:

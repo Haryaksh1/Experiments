@@ -83,10 +83,15 @@ jobs:
       - name: Drive Safari with spoken style commands
         working-directory: voice-browser/v4
         run: |
-          python - <<'PY'
-          import time
+          python - <<'PY' || exit 1
+          import sys, time, traceback
           import assistant as A
-          b = A.SafariBrowser(print)
+          def report(kind, value, tb):  # GitHub shows ::error:: lines publicly, so the reason is readable without the log
+              print("::error title=Safari test::" + "".join(traceback.format_exception_only(kind, value)).strip().replace("\n", " | "))
+              traceback.print_exception(kind, value, tb)
+              sys.exit(1)
+          sys.excepthook = report
+          b = A.SafariBrowser(lambda event, text="", **data: print(event, text) or (event == "error" and print("::warning title=Safari app message::" + text)))
           url = lambda: b._osa(['tell application "Safari" to return URL of current tab of front window'])
           b.run("search", "cute cats")
           print("After search:", url())
@@ -147,7 +152,7 @@ jobs:
           arch: x86_64
           target: google_apis
           working-directory: voice-browser/android
-          script: gradle connectedDebugAndroidTest
+          script: gradle connectedDebugAndroidTest || { grep -rho 'message="[^"]*"' app/build/outputs/androidTest-results | head -3 | sed 's/^/::error title=Android device test::/'; exit 1; }
 
   publish-mac:
     needs: [mac]

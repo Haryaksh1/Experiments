@@ -1,0 +1,89 @@
+name: VoiceBrowser Windows build
+
+# Rebuilds the Windows installer, tests it, and replaces VoiceBrowser-Setup.exe on the VoiceBrowser 4 release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/voice-browser-windows.yml"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" openai-whisper faster-whisper silero-vad sounddevice keyboard playwright pywebview pyinstaller
+          if [ ! -f "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" ]; then choco install innosetup -y --no-progress; fi
+      - name: Test the command rules
+        working-directory: voice-browser/v4
+        run: python test_parse.py
+      - name: Test a spoken command end to end
+        working-directory: voice-browser/v4
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+          $s.SetOutputToWaveFile("$env:RUNNER_TEMP\cmd.wav", $fmt)
+          $s.Speak("search for cute cats")
+          $s.Dispose()
+          @'
+          import os, time
+          import assistant as A
+          from faster_whisper import WhisperModel
+          from playwright.sync_api import sync_playwright
+          wav = os.path.join(os.environ["RUNNER_TEMP"], "cmd.wav")
+          model = WhisperModel("small", device="cpu", compute_type="int8")
+          heard = " ".join(s.text for s in model.transcribe(wav, language="en", beam_size=1, temperature=0.0,
+                                                             initial_prompt=A.WHISPER_HINT, without_timestamps=True)[0]).strip()
+          steps = A.parse_steps(heard)
+          print("Heard:", heard, "->", steps)
+          assert steps == [("search", "cute cats")], steps
+          with sync_playwright() as pw:
+              browser = A.Browser(pw)
+              for action, arg in steps + [("scroll", "down")]:
+                  browser.run(action, arg)
+              time.sleep(2)
+              url = browser.page.url
+              print("Browser is on", url)
+              assert "bing.com/search" in url and "cute" in url, url
+              browser.close()
+          '@ | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\e2e.py"
+          python "$env:RUNNER_TEMP\e2e.py"
+      - name: Build the installer
+        working-directory: voice-browser/v4/app
+        run: python build.py "$RUNNER_TEMP/vb"
+      - name: Install it and launch the app
+        shell: pwsh
+        run: |
+          Start-Process -Wait voice-browser/v4/release/VoiceBrowser-Setup.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+          $exe = "$env:LOCALAPPDATA\Programs\VoiceBrowser\VoiceBrowser.exe"
+          if (-not (Test-Path $exe)) { throw "The installer did not put VoiceBrowser.exe in place" }
+          $p = Start-Process $exe -PassThru
+          Start-Sleep 45
+          $log = "$env:LOCALAPPDATA\VoiceBrowser\log.txt"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.HasExited) { throw "The app quit on its own" }
+          if ((Test-Path $log) -and (Select-String -Path $log -Pattern "Traceback" -Quiet)) { throw "The app logged an error" }
+          Stop-Process $p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: voice-browser/v4/release/VoiceBrowser-Setup.exe
+      - name: Replace the download on the VoiceBrowser 4 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload voice-browser-v4 voice-browser/v4/release/VoiceBrowser-Setup.exe --clobber

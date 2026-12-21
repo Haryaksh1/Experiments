@@ -62,6 +62,7 @@ jobs:
               assert "bing.com/search" in url and "cute" in url, url
               browser.close()
           '@ | Set-Content -Encoding utf8 "$env:RUNNER_TEMP\e2e.py"
+          $env:PYTHONPATH = (Get-Location).Path  # the script sits in the temp folder, the app code is here
           python "$env:RUNNER_TEMP\e2e.py"
       - name: Build the installer
         working-directory: voice-browser/v4/app

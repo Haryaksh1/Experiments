@@ -26,6 +26,42 @@ jobs:
       - name: Build the app
         working-directory: voice-browser/v4/app
         run: python build_mac.py "$RUNNER_TEMP/vb"
+      - name: Test a spoken command end to end
+        working-directory: voice-browser/v4
+        run: |
+          say -o "$RUNNER_TEMP/cmd.aiff" "search for cute cats"
+          afconvert -f WAVE -d LEI16@16000 -c 1 "$RUNNER_TEMP/cmd.aiff" "$RUNNER_TEMP/cmd.wav"
+          python - <<'PY'
+          import os, time
+          import assistant as A
+          from faster_whisper import WhisperModel
+          from playwright.sync_api import sync_playwright
+          wav = os.path.join(os.environ["RUNNER_TEMP"], "cmd.wav")
+          model = WhisperModel("small", device="cpu", compute_type="int8")
+          heard = " ".join(s.text for s in model.transcribe(wav, language="en", beam_size=1, temperature=0.0,
+                                                             initial_prompt=A.WHISPER_HINT, without_timestamps=True)[0]).strip()
+          steps = A.parse_steps(heard)
+          print("Heard:", heard, "->", steps)
+          assert steps == [("search", "cute cats")], steps
+          with sync_playwright() as pw:
+              browser = A.Browser(pw)
+              for action, arg in steps + [("scroll", "down")]:
+                  browser.run(action, arg)
+              time.sleep(2)
+              url = browser.page.url
+              print("Browser is on", url)
+              assert "bing.com/search" in url and "cute" in url, url
+              browser.close()
+          PY
+      - name: Launch the built app
+        run: |
+          "$RUNNER_TEMP/vb/dist/VoiceBrowser.app/Contents/MacOS/VoiceBrowser" &
+          sleep 45
+          LOG="$HOME/Library/Application Support/VoiceBrowser/log.txt"
+          if [ -f "$LOG" ]; then cat "$LOG"; fi
+          kill -0 $! || { echo "The app quit on its own"; exit 1; }
+          if [ -f "$LOG" ] && grep -q Traceback "$LOG"; then echo "The app logged an error"; exit 1; fi
+          kill $!
       - uses: actions/upload-artifact@v4
         with:
           name: mac
@@ -51,8 +87,33 @@ jobs:
           name: android
           path: VoiceBrowser-android-beta.apk
 
+  android-device:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the app on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          working-directory: voice-browser/android
+          script: gradle connectedDebugAndroidTest
+
   publish:
-    needs: [mac, android]
+    needs: [mac, android, android-device]
     runs-on: ubuntu-latest
     permissions:
       contents: write

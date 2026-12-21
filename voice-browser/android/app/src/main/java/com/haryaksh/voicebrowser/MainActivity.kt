@@ -26,7 +26,7 @@ import java.net.URLEncoder
 
 /** A browser you drive by voice. Speech is recognised on the phone when the phone supports it. */
 class MainActivity : Activity() {
-    private lateinit var web: WebView
+    internal lateinit var web: WebView  // internal so the device test can read the page address
     private lateinit var status: TextView
     private lateinit var toggle: Button
     private var recognizer: SpeechRecognizer? = null
@@ -130,7 +130,8 @@ class MainActivity : Activity() {
 
     // Doing what was said
 
-    private fun handle(heard: String) {
+    /** Runs what was heard. The device test calls this directly, since an emulator has no voice. */
+    internal fun handle(heard: String) {
         if (heard.isBlank()) return
         val steps = Commands.steps(heard)
         if (steps.isEmpty()) { status.text = "Heard \"$heard\" but didn't catch a command"; return }

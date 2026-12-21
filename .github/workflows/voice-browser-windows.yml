@@ -1,6 +1,7 @@
 name: VoiceBrowser Windows build
 
-# Rebuilds the Windows installer, tests it, and replaces VoiceBrowser-Setup.exe on the VoiceBrowser 4 release
+# Rebuilds the Windows installer, tests it, and replaces VoiceBrowser-Setup.exe on the VoiceBrowser 4 release.
+# Change this file to run it again, for example after a new app icon.
 on:
   workflow_dispatch:
   push:

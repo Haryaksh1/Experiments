@@ -32,7 +32,7 @@ jobs:
         run: python test_parse.py
       - name: Test a spoken command end to end
         working-directory: voice-browser/v4
-        shell: pwsh
+        shell: powershell  # Windows PowerShell has the System.Speech voice, PowerShell 7 does not
         run: |
           Add-Type -AssemblyName System.Speech
           $s = New-Object System.Speech.Synthesis.SpeechSynthesizer

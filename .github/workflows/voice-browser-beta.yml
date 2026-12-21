@@ -112,19 +112,36 @@ jobs:
           working-directory: voice-browser/android
           script: gradle connectedDebugAndroidTest
 
-  publish:
-    needs: [mac, android, android-device]
+  publish-mac:
+    needs: [mac]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
+        with:
+          name: mac
       - name: Attach to the beta release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release view voice-browser-beta || gh release create voice-browser-beta --prerelease \
-            --title "VoiceBrowser beta for Mac and Android" \
-            --notes "Early builds for Mac and Android. The Windows app is in the VoiceBrowser 4 release."
-          gh release upload voice-browser-beta mac/VoiceBrowser-mac-beta.dmg android/VoiceBrowser-android-beta.apk --clobber
+          gh release view voice-browser-beta || gh release create voice-browser-beta --prerelease --title "VoiceBrowser beta for Mac and Android" --notes "Early builds for Mac and Android. The Windows app is in the VoiceBrowser 4 release." || true
+          gh release upload voice-browser-beta VoiceBrowser-mac-beta.dmg --clobber
+
+  publish-android:
+    needs: [android, android-device]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+      - name: Attach to the beta release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view voice-browser-beta || gh release create voice-browser-beta --prerelease --title "VoiceBrowser beta for Mac and Android" --notes "Early builds for Mac and Android. The Windows app is in the VoiceBrowser 4 release." || true
+          gh release upload voice-browser-beta VoiceBrowser-android-beta.apk --clobber

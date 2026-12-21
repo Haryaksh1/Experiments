@@ -50,7 +50,8 @@ shutil.rmtree(stage, ignore_errors=True)
 os.makedirs(stage)
 shutil.copytree(app, os.path.join(stage, "VoiceBrowser.app"), symlinks=True)
 os.symlink("/Applications", os.path.join(stage, "Applications"))
+# ULMO is LZMA compression, a much smaller download than the default zlib, and opens on any recent macOS
 dmg = os.path.join(out, "VoiceBrowser-mac-beta.dmg")
-subprocess.run(["hdiutil", "create", "-volname", "VoiceBrowser", "-srcfolder", stage, "-ov", "-format", "UDZO", dmg],
+subprocess.run(["hdiutil", "create", "-volname", "VoiceBrowser", "-srcfolder", stage, "-ov", "-format", "ULMO", dmg],
                check=True)
 print("Built", dmg)

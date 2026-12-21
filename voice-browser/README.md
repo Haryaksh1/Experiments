@@ -6,6 +6,8 @@ Just say it. Your browser does it. Search, open, scroll and click without touchi
 
 Download it, double click it, and press **Start talking**. No setup, no code. This download is version 4.
 
+Mac and Android versions are in beta. [Download for Mac (beta)](https://github.com/Haryaksh1/Experiments/releases/download/voice-browser-beta/VoiceBrowser-mac-beta.dmg) or [download for Android (beta)](https://github.com/Haryaksh1/Experiments/releases/download/voice-browser-beta/VoiceBrowser-android-beta.apk).
+
 [![Watch the 40 second video](demo.png)](demo.mp4)
 
 ▶ [Watch the 40 second video](demo.mp4). What it is, how to run it, and how to train it on your own voice.
@@ -114,13 +116,14 @@ voice-browser/
 ├── v2/                     # Works out of the box, benchmark.py and its results
 ├── v3/                     # Learns your voice
 │   └── voice_training/     # record.py, train.py, evaluate.py, review.py and the test results
-└── v4/                     # The Windows app, the same engine with a window and an installer
-    ├── app/                # app.py, ui.html, build.py and installer.iss
-    └── voice_training/     # record.py and train.py, as the app uses them
+├── v4/                     # The app, the same engine with a window and an installer, for Windows and Mac
+│   ├── app/                # app.py, ui.html, build.py, build_mac.py and installer.iss
+│   └── voice_training/     # record.py and train.py, as the app uses them
+└── android/                # The Android beta, the same command rules with the phone's own speech recognition
 ```
 
 Recordings and trained models are not included. They are my voice.
 
 ## License
 
-All rights reserved, for every version including v4. You may view the code and use the app on your own computer for your own personal use. Copying, modifying, building something new from it, redistributing it or using it in any product needs written permission, even if you credit me. If you want to use it in any other way, contact me through [GitHub](https://github.com/Haryaksh1). See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.
+All rights reserved, for every version including v4. You may view the code and use the apps on your own computer or phone for your own personal use. Copying, modifying, building something new from it, redistributing it or using it in any product needs written permission, even if you credit me. If you want to use it in any other way, contact me through [GitHub](https://github.com/Haryaksh1). See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.

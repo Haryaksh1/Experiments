@@ -18,6 +18,7 @@ subprocess.run([
     sys.executable, "-m", "PyInstaller", "--noconfirm", "--windowed", "--name", "VoiceBrowser",
     "--distpath", os.path.join(work, "dist"), "--workpath", os.path.join(work, "build"), "--specpath", work,
     "--paths", ROOT, "--paths", os.path.join(ROOT, "voice_training"),
+    "--icon", os.path.join(HERE, "icon.ico"),
     "--add-data", os.path.join(HERE, "ui.html") + os.pathsep + ".",
     "--collect-data", "whisper", "--collect-all", "silero_vad", "--collect-all", "playwright",
     "--collect-all", "webview", "--collect-all", "_sounddevice_data",

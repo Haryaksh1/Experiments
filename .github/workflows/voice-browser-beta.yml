@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install packages
-        run: pip install torch "numpy==1.26.4" openai-whisper faster-whisper silero-vad sounddevice playwright pywebview pyinstaller
+        run: pip install torch "numpy==1.26.4" openai-whisper faster-whisper silero-vad sounddevice playwright pywebview pyinstaller pillow
       - name: Test the command rules
         working-directory: voice-browser/v4
         run: python test_parse.py

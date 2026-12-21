@@ -21,6 +21,7 @@ subprocess.run([
     "--osx-bundle-identifier", "com.haryaksh.voicebrowser",
     "--distpath", dist, "--workpath", os.path.join(work, "build"), "--specpath", work,
     "--paths", ROOT, "--paths", os.path.join(ROOT, "voice_training"),
+    "--icon", os.path.join(HERE, "icon.png"),
     "--add-data", os.path.join(HERE, "ui.html") + os.pathsep + ".",
     "--collect-data", "whisper", "--collect-all", "silero_vad", "--collect-all", "playwright",
     "--collect-all", "webview", "--collect-all", "_sounddevice_data",

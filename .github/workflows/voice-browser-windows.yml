@@ -46,8 +46,11 @@ jobs:
           from faster_whisper import WhisperModel
           from playwright.sync_api import sync_playwright
           wav = os.path.join(os.environ["RUNNER_TEMP"], "cmd.wav")
+          import wave, numpy as np
+          with wave.open(wav) as w:  # the app hands Whisper raw audio, never a file, so the test does the same
+              audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
           model = WhisperModel("small", device="cpu", compute_type="int8")
-          heard = " ".join(s.text for s in model.transcribe(wav, language="en", beam_size=1, temperature=0.0,
+          heard = " ".join(s.text for s in model.transcribe(audio, language="en", beam_size=1, temperature=0.0,
                                                              initial_prompt=A.WHISPER_HINT, without_timestamps=True)[0]).strip()
           steps = A.parse_steps(heard)
           print("Heard:", heard, "->", steps)

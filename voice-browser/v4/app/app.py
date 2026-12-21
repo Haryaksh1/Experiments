@@ -12,7 +12,10 @@ HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 if not getattr(sys, "frozen", False):  # the installed app has these modules bundled
     sys.path[:0] = [os.path.join(HERE, ".."), os.path.join(HERE, "..", "voice_training")]
 
-DATA = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "VoiceBrowser")
+if sys.platform == "darwin":
+    DATA = os.path.join(os.path.expanduser("~"), "Library", "Application Support", "VoiceBrowser")
+else:
+    DATA = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "VoiceBrowser")
 os.makedirs(DATA, exist_ok=True)
 if sys.stdout is None or getattr(sys, "frozen", False):
     # A windowed app has no console, and Whisper's download progress bar writes to one
@@ -151,13 +154,15 @@ class Api:
 
 
 def main():
-    import keyboard
-
     api = Api()
     api._window = webview.create_window("VoiceBrowser", os.path.join(HERE, "ui.html"), js_api=api,
                                        width=520, height=680, min_size=(420, 560))
 
-    keyboard.add_hotkey("f8", api.toggle)
+    try:  # F8 toggles listening on Windows. macOS blocks global hotkeys for normal apps, so there the button does it
+        import keyboard
+        keyboard.add_hotkey("f8", api.toggle)
+    except Exception:
+        pass
     api._window.events.closed += api.stop
     webview.start()
 

@@ -1,0 +1,69 @@
+name: VoiceBrowser beta builds
+
+# Builds the Mac app and the Android app, then attaches both to the voice-browser-beta release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "voice-browser/v4/**"
+      - "voice-browser/android/**"
+      - ".github/workflows/voice-browser-beta.yml"
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: pip install torch "numpy==1.26.4" openai-whisper faster-whisper silero-vad sounddevice playwright pywebview pyinstaller
+      - name: Test the command rules
+        working-directory: voice-browser/v4
+        run: python test_parse.py
+      - name: Build the app
+        working-directory: voice-browser/v4/app
+        run: python build_mac.py "$RUNNER_TEMP/vb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: voice-browser/v4/release/VoiceBrowser-mac-beta.dmg
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - name: Test and build
+        working-directory: voice-browser/android
+        run: gradle testDebugUnitTest assembleDebug
+      - run: cp voice-browser/android/app/build/outputs/apk/debug/app-debug.apk VoiceBrowser-android-beta.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: VoiceBrowser-android-beta.apk
+
+  publish:
+    needs: [mac, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Attach to the beta release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view voice-browser-beta || gh release create voice-browser-beta --prerelease \
+            --title "VoiceBrowser beta for Mac and Android" \
+            --notes "Early builds for Mac and Android. The Windows app is in the VoiceBrowser 4 release."
+          gh release upload voice-browser-beta mac/VoiceBrowser-mac-beta.dmg android/VoiceBrowser-android-beta.apk --clobber

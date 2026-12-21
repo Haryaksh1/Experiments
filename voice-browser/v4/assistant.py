@@ -9,6 +9,7 @@ import json
 import os
 import queue
 import re
+import sys
 import time
 import urllib.request
 from urllib.parse import parse_qs, quote_plus, urlparse
@@ -285,11 +286,15 @@ class Browser:
     def ensure(self):
         """Launch (or relaunch if the user closed it) and return the active page."""
         if self.browser is None or not self.browser.is_connected():
-            try:
-                # Every Windows PC has Edge, so the app needs no browser of its own
-                self.browser = self.pw.chromium.launch(headless=False, channel="msedge")
-            except Exception:
-                self.browser = self.pw.chromium.launch(headless=False)
+            # Every Windows PC has Edge, so the app needs no browser of its own. On a Mac it uses Chrome, or Edge
+            channels = ["chrome", "msedge"] if sys.platform == "darwin" else ["msedge"]
+            for channel in channels + [None]:
+                try:
+                    self.browser = self.pw.chromium.launch(headless=False, channel=channel)
+                    break
+                except Exception:
+                    if channel is None:
+                        raise RuntimeError("No browser found. Install Google Chrome or Microsoft Edge and try again.")
             self.context = self.browser.new_context(no_viewport=True)
             self.page = None
         if self.page is None or self.page.is_closed():

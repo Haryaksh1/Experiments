@@ -1,6 +1,6 @@
 # Voice Browser
 
-Just say it. Your browser does it. Search, open, scroll and click without touching your device. It runs fully on your own computer, so your voice never leaves it. And it can learn your voice.
+Just say it. Your browser does it. Search, open, scroll and click without touching your device. It runs fully on your own device, so your voice never leaves it. And it can learn your voice.
 
 ## ⬇ [Download VoiceBrowser 4 for Windows](https://github.com/Haryaksh1/Experiments/releases/download/voice-browser-v4/VoiceBrowser-Setup.exe)
 
@@ -16,7 +16,7 @@ Mac and Android versions are in beta. [Download for Mac (beta)](https://github.c
 |---|---|---|
 | **v4** | The app. One installer, a simple window, and customizing to your voice takes about 3 minutes inside the app | [v4](v4/) |
 | **v2** | Works out of the box. Always listening, follows commands and free form sentences with a small local LLM | [v2](v2/) |
-| **v3** | Learns your voice. Record a few minutes of speech, train it on your laptop, and it hears you far better | [v3](v3/) |
+| **v3** | Learns your voice. Record a few minutes of speech, train it on your device, and it hears you far better | [v3](v3/) |
 
 ## Trained on my voice
 
@@ -76,7 +76,7 @@ ollama pull qwen2.5:1.5b
 
 ## Train it on your own voice (v3)
 
-Read 136 short sentences aloud, about 15 minutes, then train for about 25 minutes. An ordinary laptop is enough, no GPU needed.
+Read 136 short sentences aloud, about 15 minutes, then train for about 25 minutes. An everyday device is enough, no GPU needed.
 
 ```bash
 cd v3/voice_training
@@ -126,4 +126,4 @@ Recordings and trained models are not included. They are my voice.
 
 ## License
 
-All rights reserved, for every version including v4. You may view the code and use the apps on your own computer or phone for your own personal use. Copying, modifying, building something new from it, redistributing it or using it in any product needs written permission, even if you credit me. If you want to use it in any other way, contact me through [GitHub](https://github.com/Haryaksh1). See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.
+All rights reserved, for every version including v4. You may view the code and use the apps on your own device for your own personal use. Copying, modifying, building something new from it, redistributing it or using it in any product needs written permission, even if you credit me. If you want to use it in any other way, contact me through [GitHub](https://github.com/Haryaksh1). See [LICENSE](LICENSE). The MIT License at the root of this repository does not apply to this folder.

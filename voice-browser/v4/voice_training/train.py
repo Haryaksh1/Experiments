@@ -6,7 +6,7 @@
 
 The encoder (which turns sound into features) stays frozen. Its outputs are computed once per
 clip, for the clean clip and AUGMENT_COPIES noisy or speed-changed copies, and cached on disk.
-Only the decoder (which turns features into words) trains, which fits a laptop CPU and ~2 GB of
+Only the decoder (which turns features into words) trains, which fits an everyday CPU and ~2 GB of
 free RAM. The best model by held-out loss is saved to models/whisper-<base>-me.pt, which the app
 loads by setting WHISPER_MODEL to that path.
 Only the decoder trains. If the accent is still misheard, unfreezing the top encoder blocks is the next step.

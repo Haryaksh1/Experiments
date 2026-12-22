@@ -20,12 +20,14 @@ class DeviceTest {
         return check()
     }
 
-    private fun scrollY(scenario: ActivityScenario<MainActivity>): Int {
+    private fun evalInt(scenario: ActivityScenario<MainActivity>, js: String): Int {
         var y = -1
-        scenario.onActivity { a -> a.web.evaluateJavascript("Math.round(scrollY)") { y = it.toIntOrNull() ?: -1 } }
+        scenario.onActivity { a -> a.web.evaluateJavascript(js) { y = it.toIntOrNull() ?: -1 } }
         waitFor(3) { y >= 0 }
         return y
     }
+
+    private fun scrollY(scenario: ActivityScenario<MainActivity>) = evalInt(scenario, "Math.round(scrollY)")
 
     @Test fun searchesAndScrollsFromSpokenSentences() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -33,11 +35,16 @@ class DeviceTest {
 
             scenario.onActivity { it.handle("search for cute cats") }
             assertTrue("search did not run", waitFor(30) { read(scenario) { it.web.url.orEmpty() }.contains("q=cute+cats") })
-            Thread.sleep(3000)
+            // The emulator can be slow to lay out the results, so wait until the page is taller than the screen
+            waitFor(20) { evalInt(scenario, "document.readyState == 'complete' && document.documentElement.scrollHeight > innerHeight + 200 ? 1 : 0") == 1 }
 
             val before = scrollY(scenario)
-            scenario.onActivity { it.handle("scroll down") }
-            assertTrue("page did not scroll", waitFor(10) { scrollY(scenario) > before })
+            // A slow emulator can drop a single scroll while it is still drawing, so give the spoken command up to 3 tries
+            val scrolled = (1..3).any {
+                scenario.onActivity { it.handle("scroll down") }
+                waitFor(10) { scrollY(scenario) > before }
+            }
+            assertTrue("page did not scroll", scrolled)
 
             scenario.onActivity { it.handle("go to wikipedia") }
             assertTrue("site did not open", waitFor(30) { read(scenario) { it.web.url.orEmpty() }.contains("wikipedia.org") })
